@@ -1,0 +1,177 @@
+/* ==== the duel (js/duel/), opened by the page of the arena ====
+   Everything here is created by JavaScript. The pictures are made of ASCII characters
+   (js/duel/ascii.js), so the panels wear the same clothes: thin rules, plus signs. */
+
+.rnd-sr {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---- the duel: a full-screen layer above the page ---- */
+html.rnd-duel-lock,
+html.rnd-duel-lock body { overflow: hidden !important; overscroll-behavior: none; }
+
+.rnd-duel {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: #060606;                          /* solid: the page behind has bright figures of its own */
+  color: var(--fg, #f2f0ea);
+  font-family: var(--mono, "IBM Plex Mono", ui-monospace, monospace);
+  cursor: crosshair;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  opacity: 0;
+  transition: opacity .45s ease;
+}
+.rnd-duel.is-on { opacity: 1; }
+.rnd-duel.is-gone { opacity: 0; transition-duration: .4s; }
+.rnd-duel:focus { outline: none; }
+.rnd-duel.has-panel { cursor: default; }
+.rnd-duel__cv { position: absolute; left: 0; top: 0; display: block; }
+
+/* health, names, hits: text, in the page's own size */
+.rnd-duel__hud { position: absolute; inset: 0; pointer-events: none; font-size: .84rem; line-height: 1.5; color: #7d7b76; transition: opacity .3s; }
+.rnd-hud { position: absolute; top: 1.6rem; padding: 0 .4rem; white-space: pre; background: rgba(6, 6, 6, .84); }      /* ladders and foes pass behind it */
+.rnd-hud b { font-weight: 600; color: var(--fg, #f2f0ea); }
+.rnd-hud i { font-style: normal; color: var(--accent, #c9a15a); }
+.rnd-hud s { text-decoration: none; color: #4c4a47; }
+.rnd-hud em { font-style: normal; color: var(--dim, #a3a19b); }
+.rnd-hud--me { left: 1.8rem; }
+.rnd-hud--me i { color: #6fd08c; }
+.rnd-hud--me i.is-low { color: #ec5c34; }
+.rnd-hud--foe { left: 50%; transform: translateX(-50%); text-align: center; }
+.rnd-hud--hits { right: 1.8rem; text-align: right; }
+.rnd-hud--hits strong { font-size: 1.5rem; line-height: 1; color: #f0c878; }
+@media (max-width: 1000px) {
+  .rnd-hud--foe { top: 4.5rem; }                /* under the other one: at the bottom it would cover him */
+}
+
+.rnd-duel__panel {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(34rem, calc(100vw - 2rem));
+  max-height: calc(100vh - 2rem);
+  overflow: hidden auto;
+  scrollbar-width: none;
+  padding: 1.5rem 1.7rem 1.45rem;
+  border: 1px solid rgba(242, 240, 234, .26);
+  background: rgba(8, 8, 8, .95);
+  transform: translate(-50%, -50%);
+  animation: rnd-duel-pop .3s var(--spring, cubic-bezier(.34, 1.56, .64, 1));
+}
+.rnd-duel__panel::-webkit-scrollbar { display: none; }
+.rnd-duel__panel.is-wide { width: min(58rem, calc(100vw - 2rem)); }
+.rnd-duel__panel::before,
+.rnd-duel__panel::after {
+  content: "+" attr(data-rule) "+";
+  position: absolute;
+  left: .35rem;
+  right: .35rem;
+  height: 1em;
+  overflow: hidden;
+  font-size: .72rem;
+  line-height: 1;
+  color: var(--accent, #c9a15a);
+  text-align-last: justify;
+  pointer-events: none;
+}
+.rnd-duel__panel::before { content: "+ +"; top: .3rem; }
+.rnd-duel__panel::after { content: "+ +"; bottom: .3rem; }
+@keyframes rnd-duel-pop { from { opacity: 0; transform: translate(-50%, -46%) scale(.97); } }
+/* after a victory: at the foot of the screen, so that the scene above it stays in sight */
+.rnd-duel__panel.is-low {
+  top: auto;
+  bottom: 1.1rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  column-gap: 2.6rem;
+  width: min(62rem, calc(100vw - 2rem));
+  max-height: 60vh;
+  transform: translateX(-50%);
+  animation-name: rnd-duel-rise;
+}
+.rnd-duel__panel.is-low > * { grid-column: 1; }
+.rnd-duel__panel.is-low > .rnd-duel__text:last-of-type { margin-bottom: 0; }
+.rnd-duel__panel.is-low > .rnd-duel__row { grid-column: 2; grid-row: 1 / span 6; flex-direction: column; align-self: center; margin: 0; }
+@keyframes rnd-duel-rise { from { opacity: 0; transform: translate(-50%, 1.6rem); } }
+@media (max-width: 760px) {
+  .rnd-duel__panel.is-low { display: block; }
+  .rnd-duel__panel.is-low > .rnd-duel__row { flex-direction: row; margin-top: .9rem; }
+}
+.rnd-duel__panel[hidden] { display: none !important; }
+
+.rnd-duel__kicker { margin: 0 0 .35rem; font-size: .78rem; color: var(--accent, #c9a15a); }
+.rnd-duel__kicker::before { content: "-- "; }
+.rnd-duel__kicker::after { content: " --"; }
+.rnd-duel__title {
+  margin: 0 0 .55rem;
+  font: 600 1.4rem/1.25 var(--mono, "IBM Plex Mono", monospace);
+  letter-spacing: -.02em;
+  color: var(--fg, #f2f0ea);
+}
+.rnd-duel__text { margin: 0 0 .6rem; font-size: .88rem; line-height: 1.6; color: var(--dim, #a3a19b); }
+.rnd-duel__keys {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: .3rem 1rem;
+  margin: .8rem 0 .2rem;
+  padding: .75rem 0;
+  border: dashed rgba(242, 240, 234, .18);
+  border-width: 1px 0;
+  font-size: .8rem;
+  line-height: 1.45;
+}
+.rnd-duel__keys dt { color: var(--fg, #f2f0ea); white-space: nowrap; }
+.rnd-duel__keys dd { margin: 0; color: var(--dim, #a3a19b); }
+.rnd-duel__keys kbd { font: 500 .8rem/1.45 var(--mono, "IBM Plex Mono", monospace); color: var(--fg, #f2f0ea); }
+.rnd-duel__keys kbd::before { content: "["; color: var(--accent, #c9a15a); }
+.rnd-duel__keys kbd::after { content: "]"; color: var(--accent, #c9a15a); }
+.rnd-duel__row { display: flex; flex-wrap: wrap; gap: .55rem; margin-top: 1.05rem; }
+.rnd-duel__btn {
+  padding: .6rem .95rem;
+  border: 1px solid rgba(242, 240, 234, .26);
+  border-radius: 0;
+  background: transparent;
+  color: var(--fg, #f2f0ea);
+  font: 500 .84rem/1 var(--mono, "IBM Plex Mono", monospace);
+  cursor: pointer;
+  transition: border-color .2s, color .2s, background-color .2s;
+}
+.rnd-duel__btn:hover,
+.rnd-duel__btn:focus-visible { border-color: var(--accent, #c9a15a); color: var(--accent, #c9a15a); }
+.rnd-duel__btn:focus-visible { outline: 1px dashed var(--accent, #c9a15a); outline-offset: 3px; }
+.rnd-duel__btn--main { border-color: var(--accent, #c9a15a); background: var(--accent, #c9a15a); color: #0a0a0a; }
+.rnd-duel__btn--main:hover,
+.rnd-duel__btn--main:focus-visible { background: #d8b878; color: #0a0a0a; }
+
+/* the armoury: what has been won, and hints about the rest */
+.rnd-duel__arms { display: grid; grid-template-columns: repeat(auto-fill, minmax(16.5rem, 1fr)); gap: .3rem .9rem; margin: .7rem 0 0; padding: .7rem 0; list-style: none; border: dashed rgba(242, 240, 234, .18); border-width: 1px 0; }
+.rnd-duel__arms li { min-width: 0; }
+.rnd-duel__arm, .rnd-duel__arms .is-locked { display: grid; grid-template-columns: 1.7rem 1fr; gap: .1rem .55rem; align-items: start; width: 100%; padding: .38rem .4rem; border: 1px solid transparent; background: none; color: inherit; font: inherit; text-align: left; }
+.rnd-duel__arm { cursor: pointer; transition: border-color .2s, opacity .2s; }
+.rnd-duel__arm:hover, .rnd-duel__arm:focus-visible { border-color: rgba(201, 161, 90, .6); outline: none; }
+.rnd-duel__arms b { font-weight: 600; font-size: 1.05rem; line-height: 1.3; color: var(--accent, #c9a15a); text-align: center; }
+.rnd-duel__arms i { display: block; font-style: normal; font-size: .84rem; line-height: 1.4; color: var(--fg, #f2f0ea); }
+.rnd-duel__arms small { display: block; font-size: .74rem; line-height: 1.4; color: var(--dim, #a3a19b); }
+.rnd-duel__arm[aria-pressed="false"] { opacity: .45; }
+.rnd-duel__arm[aria-pressed="false"] i::after { content: " (put away)"; color: var(--dim, #a3a19b); }
+html.lang-it .rnd-duel__arm[aria-pressed="false"] i::after { content: " (da parte)"; }
+.rnd-duel__arms .is-locked b, .rnd-duel__arms .is-locked i { color: #55534f; letter-spacing: -.02em; overflow: hidden; }
+
+@media (prefers-reduced-motion: reduce) {
+  .rnd-duel { transition: none; }
+  .rnd-duel__panel { animation: none; }
+}
+@media print {
+  .rnd-duel { display: none !important; }
+}

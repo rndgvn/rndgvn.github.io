@@ -1,0 +1,190 @@
+/* redaction / classified look for unfinished projects, and the censored app name */
+
+/* ---- working titles (.codename): a marker stroke over the word, letters still showing through */
+.codename {
+  position: relative;
+  display: inline-block;
+  padding: 0 .26em;
+  margin: 0 .04em;
+  line-height: 1.12;
+  white-space: nowrap;
+  color: var(--fg);
+  text-decoration: none;
+}
+.codename::before,
+.codename::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  /* uneven ends, like a felt marker */
+  clip-path: polygon(0 9%, 4% 2%, 22% 5%, 47% 0, 71% 4%, 96% 0, 100% 10%, 99% 52%, 100% 91%, 95% 100%, 67% 96%, 39% 100%, 14% 95%, 2% 100%, 1% 55%);
+}
+/* a faint rim, so the stroke still reads on the darkest parts of the page */
+.codename::before { inset: -1px -1px -2px; background: rgba(242, 240, 234, .14); transform: rotate(-.6deg); }
+/* the ink: dense enough to censor, thin enough to read through */
+.codename::after {
+  inset: 0 0 -1px;
+  background:
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, .035) 0 1px, transparent 1px 3px),
+    rgba(3, 3, 3, .68);
+  transform: rotate(-.6deg);
+  transition: opacity .3s ease;
+}
+/* pointing at it thins the ink a little */
+.codename:hover::after,
+a:hover .codename::after,
+a:focus-visible .codename::after { opacity: .62; }
+a:hover .codename { color: var(--accent); }
+a:hover .codename, .nav a .codename { text-decoration: none; }
+
+/* ---- sealed dossiers: an unfinished project shows its outline, the rest is placeholder bars */
+.proj .proj__file {
+  margin: 0 0 .45rem;
+  font-size: .72rem;
+  letter-spacing: .08em;
+  color: var(--accent);
+}
+.sealed {
+  position: relative;
+  max-width: 66ch;
+  margin-top: 1.3rem;
+}
+/* a faint sheet under the withheld part, so the black ink reads on any background */
+.sealed__body {
+  position: relative;
+  padding: 1rem 1.05rem 1.05rem;
+  border: 1px solid rgba(242, 240, 234, .09);
+  border-radius: 4px;
+  background: rgba(236, 228, 210, .065);
+}
+.proj .sealed__text { margin: 0; max-width: none; font-size: .95rem; line-height: 1.85; }
+
+/* one bar = one withheld word or phrase; its length comes from --w (in characters) */
+.rx {
+  position: relative;
+  display: inline-block;
+  vertical-align: -.14em;
+  width: calc(var(--w, 6) * 1ch);
+  max-width: 100%;
+  height: 1.05em;
+  margin-right: .95ch;
+}
+.rx::before,
+.rx::after {
+  content: "";
+  position: absolute;
+  clip-path: polygon(0 12%, 5% 0, 50% 6%, 95% 0, 100% 14%, 99% 88%, 94% 100%, 48% 94%, 4% 100%, 1% 86%);
+}
+.rx::before { inset: -1px; background: rgba(242, 240, 234, .1); }
+.rx::after {
+  inset: 0;
+  background:
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, .035) 0 1px, transparent 1px 3px),
+    #050505;
+}
+.rx:nth-child(3n)::before,
+.rx:nth-child(3n)::after { clip-path: polygon(0 6%, 7% 0, 40% 3%, 93% 2%, 100% 12%, 100% 90%, 96% 100%, 60% 97%, 3% 100%, 0 80%); }
+.rx:nth-child(4n+1) { transform: rotate(-.4deg); }
+.rx:nth-child(5n+2) { transform: rotate(.35deg); }
+
+/* labelled fields with their values blacked out */
+.sealed__fields {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: .25rem 1.2rem;
+  margin: 1rem 0 0;
+  font-size: .8rem;
+  line-height: 1.7;
+  color: var(--dim);
+}
+.sealed__fields dt { color: var(--dim); }
+.sealed__fields dd { margin: 0; }
+
+/* the rubber stamp across the top corner */
+.stamp {
+  position: absolute;
+  z-index: 2;
+  top: -.4rem;
+  right: .15rem;
+  padding: .36rem .8rem .32rem;
+  border: 2px solid currentColor;
+  border-radius: 4px;
+  color: #dcb067;
+  background: rgba(10, 10, 10, .28);
+  font: 700 .82rem/1.1 var(--mono);
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  text-align: center;
+  white-space: nowrap;
+  opacity: .92;
+  transform: rotate(-7deg);
+  pointer-events: none;
+  /* worn ink */
+  -webkit-mask-image: repeating-linear-gradient(-35deg, #000 0 3px, rgba(0, 0, 0, .7) 3px 4px);
+  mask-image: repeating-linear-gradient(-35deg, #000 0 3px, rgba(0, 0, 0, .7) 3px 4px);
+}
+.stamp::before {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  border: 1px solid currentColor;
+  border-radius: 2px;
+}
+.stamp small {
+  display: block;
+  margin-top: .2rem;
+  font-size: .56rem;
+  font-weight: 500;
+  letter-spacing: .16em;
+}
+.dossier--small .stamp { font-size: .74rem; }
+
+/* the stamp comes down once the card has slid in (only with JS, which shows it again) */
+.js [data-reveal] .stamp { opacity: 0; }
+.js [data-reveal].in .stamp { animation: stamp-in .5s cubic-bezier(.2, .75, .25, 1) .45s both; }
+@keyframes stamp-in {
+  0%   { opacity: 0; transform: rotate(-7deg) scale(1.7); }
+  55%  { opacity: .95; transform: rotate(-7deg) scale(.94); }
+  100% { opacity: .92; transform: rotate(-7deg) scale(1); }
+}
+
+/* pointing at a sealed file runs a scanner line over it; nothing is revealed */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .sealed__body::after {
+    content: "";
+    position: absolute;
+    left: -.4rem; right: -.4rem; top: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, rgba(201, 161, 90, .9) 25%, rgba(201, 161, 90, .9) 75%, transparent);
+    box-shadow: 0 0 14px 2px rgba(201, 161, 90, .3);
+    opacity: 0;
+    pointer-events: none;
+  }
+  .sealed:hover .sealed__body::after { animation: sealed-scan 1.6s ease-in-out; }
+}
+@keyframes sealed-scan {
+  0%   { top: 0; opacity: 0; }
+  12%  { opacity: 1; }
+  88%  { opacity: 1; }
+  100% { top: 100%; opacity: 0; }
+}
+
+@media (max-width: 600px) {
+  .sealed__body { padding: .85rem .8rem .9rem; }
+  .stamp { top: -.7rem; right: -.2rem; padding: .3rem .6rem .26rem; font-size: .72rem; letter-spacing: .16em; }
+  .proj .sealed__text { font-size: .9rem; }
+  .sealed__fields { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .sealed__fields dd { margin-bottom: .35rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js [data-reveal] .stamp { opacity: .92; animation: none !important; }
+  .codename::after { transition: none; }
+}
+
+/* Windows high contrast: pseudo-element backgrounds are dropped, so outline the shapes */
+@media (forced-colors: active) {
+  .codename { outline: 1px dashed CanvasText; outline-offset: 1px; }
+  .rx { outline: 1px solid CanvasText; background: CanvasText; forced-color-adjust: none; }
+  .stamp { -webkit-mask-image: none; mask-image: none; }
+}

@@ -1,0 +1,257 @@
+/* ==== the arena: the page of the game (strumenti-proposta/parts/arena.html, js/arena.js) ====
+   What belongs to the game wears the clothes of its panels (css/duel.css): square corners, thin rules,
+   letters. The rest is the page as everywhere else. --hall: how wide the stage of trophies may get,
+   beyond the column of the text. */
+
+.arena { --hall: min(100vw - 3rem, 87.5rem); --card: min(24rem, 37vw); --left: max(var(--pad-x), calc(50vw - var(--container) / 2 + var(--pad-x))); }
+.arena[hidden], .arena [hidden], .arena__no[hidden], .arena__no [hidden] { display: none !important; }
+
+.arena h2[id] { scroll-margin-top: 5.6rem; }
+
+/* ---- the stage: the next foe, alive, across the whole window ---- */
+.arena__stage {
+  position: relative;
+  height: clamp(25rem, 58vh, 41rem);
+  margin: .6rem calc(50% - 50vw) 0;
+  overflow: hidden;
+}
+/* nothing is drawn under the words: only the line of the ground goes on to the edge */
+.arena__cv {
+  --m: calc(var(--left) + var(--card));
+  position: absolute; left: 0; top: 0; display: block;
+  opacity: 0;
+  transition: opacity .7s ease;
+  -webkit-mask-image: linear-gradient(90deg, transparent var(--m), #000 calc(var(--m) + 3.2rem)), linear-gradient(0deg, #000 var(--ground, 2rem), transparent 0);
+  mask-image: linear-gradient(90deg, transparent var(--m), #000 calc(var(--m) + 3.2rem)), linear-gradient(0deg, #000 var(--ground, 2rem), transparent 0);
+}
+.arena__stage.is-ready .arena__cv { opacity: 1; }
+/* the button keeps its place while the words above it arrive */
+.arena__card { position: relative; display: flex; flex-direction: column; justify-content: flex-end; width: var(--card); height: clamp(20rem, 40vh, 24rem); margin-left: var(--left); }
+.arena__kicker { margin: 0 0 .5rem; font-size: .8rem; color: var(--accent); }
+.arena__kicker:not(:empty)::before { content: "-- "; }
+.arena__kicker:not(:empty)::after { content: " --"; }
+.arena__name { margin: 0; font-size: clamp(1.7rem, 2.9vw, 2.35rem); line-height: 1.12; letter-spacing: -.025em; }
+.arena__name b { display: block; margin-bottom: .1em; font: 600 .62em/1.3 var(--mono); letter-spacing: 0; color: var(--accent); }
+.arena__hint { margin: .7rem 0 0; font-size: .92rem; line-height: 1.7; color: var(--dim); }
+.arena__row { display: flex; flex-wrap: wrap; align-items: center; gap: .7rem 1.4rem; margin-top: 1.4rem; }
+.arena__fight {
+  padding: .95rem 1.7rem 1rem;
+  border: 1px solid var(--accent);
+  border-radius: 0;
+  background: var(--accent);
+  color: #0a0a0a;
+  font: 600 1.05rem/1 var(--mono);
+  cursor: pointer;
+  transition: background-color .2s, box-shadow .3s;
+}
+.arena__fight:hover, .arena__fight:focus-visible { background: #dcbc7c; box-shadow: 0 0 0 4px rgba(201, 161, 90, .18), 0 0 34px rgba(201, 161, 90, .35); }
+.arena__how { font-size: .88rem; color: var(--dim); }
+.arena__tough { margin: .5rem 0 0; font-size: .82rem; line-height: 1.6; color: var(--dim); }
+
+/* ---- the trophies, on one long shelf ---- */
+.arena__count { margin-left: .35em; font: 400 .85rem/1 var(--mono); letter-spacing: 0; color: var(--accent); }
+.arena__note { max-width: 72ch; min-height: 1.75em; margin: 0; font-size: .9rem; color: var(--dim); }
+.arena__shelf {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  width: var(--hall);
+  margin: .4rem calc(50% - var(--hall) / 2) 0;
+  padding: 0;
+  list-style: none;
+}
+.arena__foe {
+  --w: calc(var(--hall) / 5);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: var(--w);
+  padding: 0 0 1.4rem;
+  text-align: center;
+}
+.arena__trophy { display: block; width: var(--w); height: calc(var(--w) * 1.14); opacity: 0; transition: opacity .6s ease; }
+.is-ready .arena__trophy { opacity: 1; }
+/* a lamp behind the trophy one is looking at, and behind the one just won */
+.arena__foe { position: relative; }
+.arena__foe::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: calc(var(--w) * 1.14);
+  background: radial-gradient(closest-side, rgba(214, 170, 92, .2), rgba(201, 161, 90, .07) 55%, transparent);
+  opacity: 0;
+  transition: opacity .5s ease;
+  pointer-events: none;
+}
+.arena__foe:hover::before, .arena__foe:focus-within::before { opacity: 1; }
+.arena__foe.is-new::before { animation: arena-lamp 3.4s ease-out; }
+@keyframes arena-lamp { 0%, 60% { opacity: 1; } }
+.arena__trophy { position: relative; }
+.arena__foe h3 { margin: 1rem .6rem 0; font: 600 1.02rem/1.3 var(--display); letter-spacing: -.01em; color: var(--fg); }
+.arena__foe h3 b { display: block; font: 600 .85rem/1.5 var(--mono); color: var(--accent); }
+.arena__facts { margin: .45rem .7rem 0; font-size: .8rem; line-height: 1.65; color: var(--dim); }
+.arena__facts p { margin: 0; }
+.arena__epitaph { font-weight: 600; letter-spacing: .04em; color: var(--accent); }
+.arena__facts em { font-style: normal; color: #f0c878; }
+.arena__foe.is-locked h3 { color: var(--dim); }
+.arena__foe.is-locked h3 b { color: #8b877e; }
+.arena__again {
+  margin-top: auto;
+  padding: .55rem .8rem .6rem;
+  border: 1px solid rgba(242, 240, 234, .26);
+  border-radius: 0;
+  background: rgba(8, 8, 8, .55);
+  color: var(--fg);
+  font: 500 .8rem/1.2 var(--mono);
+  cursor: pointer;
+  transition: border-color .2s, color .2s;
+}
+.arena__facts { padding-bottom: .9rem; }
+.arena__again:hover, .arena__again:focus-visible { border-color: var(--accent); color: var(--accent); }
+.arena__foe.is-next .arena__again { border-color: rgba(201, 161, 90, .7); }
+.arena__foe.is-new h3 { animation: arena-new 2.4s ease-out; }
+@keyframes arena-new { 0%, 35% { color: #fff; text-shadow: 0 0 18px rgba(240, 200, 120, .95); } }
+
+/* ---- statistics: a terminal would print them like this ---- */
+.arena__stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .1rem 3.2rem; margin: .9rem 0 0; font-size: .95rem; }
+.arena__stats > div { display: flex; align-items: baseline; gap: .7rem; min-width: 0; padding: .28rem 0; }
+.arena__stats dt { flex: 1; display: flex; min-width: 0; white-space: nowrap; color: var(--dim); }
+.arena__stats dt::after {
+  content: "................................................................................";
+  content: "................................................................................" / "";
+  flex: 1;
+  min-width: 0;
+  margin-left: .7rem;
+  overflow: hidden;
+  direction: rtl;
+  color: #4c4a47;
+}
+.arena__stats dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
+.arena__stats.is-zero dd { font-weight: 400; color: var(--dim); }
+
+/* ---- the armoury: the knight tries on what is put on him ---- */
+.arena__room {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 0 1.6rem;
+  align-items: start;
+  width: var(--hall);
+  margin: .8rem calc(50% - var(--hall) / 2) 0;
+}
+.arena__knight { position: sticky; top: 5.5rem; display: block; width: 18rem; height: 27rem; opacity: 0; transition: opacity .6s ease; }
+.is-ready .arena__knight { opacity: 1; }
+.arena__arms { display: grid; grid-template-columns: repeat(auto-fill, minmax(16.25rem, 1fr)); gap: .3rem 1rem; margin: 0; padding: 0; list-style: none; }
+.arena__arms li { min-width: 0; }
+.arena__arm, .arena__arms .is-locked {
+  display: grid;
+  grid-template-columns: 3.3rem 1fr;
+  gap: 0 .5rem;
+  align-items: start;
+  width: 100%;
+  height: 100%;
+  padding: .65rem .8rem .8rem .5rem;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+}
+.arena__arm { cursor: pointer; transition: background-color .2s; }
+.arena__arm:hover, .arena__arm:focus-visible { background: rgba(201, 161, 90, .1); }
+/* [t]: he has it on. [ ]: put away. [?]: still to be won */
+.arena__arms b { font-weight: 600; font-size: 1.3rem; line-height: 1.12; white-space: pre; color: #f0c878; }
+.arena__arms b::before { content: "["; color: #8d7040; }
+.arena__arms b::after { content: "]"; color: #8d7040; }
+.arena__arm:hover b::before, .arena__arm:hover b::after, .arena__arm:focus-visible b::before, .arena__arm:focus-visible b::after { color: var(--accent); }
+.arena__arms i { font-style: normal; }
+.arena__arm[aria-pressed="false"] i { visibility: hidden; }
+.arena__arms strong { display: block; font-weight: 500; font-size: .92rem; line-height: 1.45; }
+.arena__arms small { display: block; margin-top: .1rem; font-size: .78rem; line-height: 1.5; color: var(--dim); }
+.arena__arm[aria-pressed="false"] strong { color: var(--dim); }
+.arena__away { color: var(--accent); }
+.arena__arm[aria-pressed="true"] .arena__away { display: none; }
+.arena__arms .is-locked b, .arena__arms .is-locked b::before, .arena__arms .is-locked b::after, .arena__arms .is-locked strong { overflow: hidden; color: #5d5a55; }
+
+/* ---- controls ---- */
+.arena__keys { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .1rem 3.2rem; margin: .9rem 0 0; font-size: .9rem; line-height: 1.55; }
+.arena__keys > div { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: 0 1rem; padding: .35rem 0; }
+.arena__keys dt { white-space: nowrap; }
+.arena__keys dd { margin: 0; color: var(--dim); }
+.arena__keys kbd { font: 500 1em/1.55 var(--mono); }
+.arena__keys kbd::before { content: "["; color: var(--accent); }
+.arena__keys kbd::after { content: "]"; color: var(--accent); }
+
+/* ---- starting over ---- */
+.arena__end { margin-top: 3.2rem; padding-top: 1rem; border-top: 1px dashed var(--line); font-size: .82rem; line-height: 1.9; color: var(--dim); }
+.arena__end p { margin: 0; }
+.arena__done:focus { outline: none; }
+.arena__forget, .arena__sure, .arena__keep { margin-left: .4rem; padding: 0; border: 0; border-bottom: 1px solid rgba(242, 240, 234, .3); border-radius: 0; background: none; color: var(--fg); font: inherit; line-height: 1.5; cursor: pointer; }
+.arena__forget:hover, .arena__keep:hover { color: var(--accent); border-color: var(--accent); }
+.arena__sure { color: #ff8a64; border-color: rgba(236, 92, 52, .6); }
+.arena__sure:hover { color: #ffb39a; }
+
+/* ---- where the game cannot run: what it is, and what it takes ---- */
+.arena__no { margin-top: 1.6rem; }
+/* a picture made by the renderer of the game and kept as text, 62 characters wide. The colours are lights behind the letters */
+.arena__text {
+  --amber: #f0bd62; --hot: #ff9246;
+  width: 37.2em;
+  max-width: 100%;
+  margin: 0 0 1.5rem;
+  overflow: hidden;
+  font: 600 min((100vw - 2 * var(--pad-x)) / 37.4, 12px)/1 var(--mono);
+  color: #cfd1dc;
+}
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .arena__text {
+    background:
+      linear-gradient(90deg, transparent 8.35em, #77756f 0 29.4em, transparent 0) 0 34em / 100% 1em no-repeat,
+      radial-gradient(3.5em 1.8em at 12.3em 10.2em, #ff5327 72%, transparent),
+      radial-gradient(4.6em 1.9em at 23.2em 1.1em, var(--amber) 55%, transparent),
+      radial-gradient(4.8em 2.1em at 17.8em 3.6em, var(--amber) 55%, transparent),
+      radial-gradient(4em 1.9em at 13em 6.7em, var(--amber) 45%, transparent),
+      radial-gradient(5em 1.2em at 24.2em 10.6em, #ecdcae 65%, transparent),
+      radial-gradient(3em 1.7em at 33.4em 6.2em, #b48d4a 60%, transparent),
+      radial-gradient(1.5em 1.1em at 30.2em 10.6em, var(--hot) 60%, transparent),
+      radial-gradient(1.7em 1.3em at 31.8em 14em, var(--hot) 60%, transparent),
+      radial-gradient(1.3em 1.2em at 33.7em 18em, var(--hot) 60%, transparent),
+      radial-gradient(1.2em 1.1em at 34.2em 21.9em, var(--hot) 60%, transparent),
+      radial-gradient(1.3em 1.2em at 34.2em 26em, var(--hot) 60%, transparent),
+      radial-gradient(1.3em 1.3em at 34em 30.2em, var(--hot) 60%, transparent),
+      radial-gradient(1.3em 1.1em at 34.4em 34em, var(--hot) 60%, transparent),
+      radial-gradient(3.2em 1.3em at 5em 27.2em, var(--amber) 45%, transparent),
+      radial-gradient(1.8em 1.4em at 8.4em 26.2em, var(--amber) 60%, transparent),
+      radial-gradient(2.2em 1.2em at 3em 22em, var(--amber) 45%, transparent),
+      linear-gradient(90deg, #e3e3ec, #b3b6c6);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
+.arena__need { padding: .9rem 1.1rem; border-left: 2px solid var(--accent); background: var(--glass); }
+.arena__need p { margin: 0; }
+.arena__need noscript p { margin-top: .5rem; color: var(--accent); }
+.arena__five { margin: .9rem 0 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.arena__five li { display: grid; grid-template-columns: 2.6rem minmax(0, 1fr); gap: .1rem .4rem; padding: .8rem 0; border-bottom: 1px solid var(--line); font-size: .9rem; line-height: 1.6; color: var(--dim); }
+.arena__five li > * { grid-column: 2; }
+.arena__five li > b { grid-column: 1; grid-row: 1 / span 2; font-weight: 600; color: var(--accent); }
+.arena__five strong { font: 600 1.05rem/1.4 var(--display); color: var(--fg); }
+/* on a computer the script decides at once: until it has, the note does not flash by. If it never does, the note comes up by itself */
+@media (min-width: 900px) {
+  .arena__no { display: grid; grid-template-columns: max-content minmax(0, 1fr); grid-template-rows: auto auto 1fr; gap: 0 2.6rem; }
+  .arena__text { grid-row: 1 / span 3; }
+  .arena__no h2 { margin-top: 1.8rem; }
+}
+@media (min-width: 900px) and (hover: hover) and (pointer: fine) {
+  .js .arena__no:not(.is-on) { animation: arena-late .01s 2.5s both; }
+}
+@keyframes arena-late { from { visibility: hidden; } to { visibility: visible; } }
+
+@media (max-width: 1099px) {
+  .arena__foe { --w: calc(var(--hall) / 3); }
+  .arena__stats, .arena__keys { column-gap: 2rem; }
+  .arena__stats { font-size: .88rem; }
+}
+@media (forced-colors: active) { .arena__text { background: none; color: CanvasText; } }
+@media print { .arena__cv, .arena__trophy, .arena__knight, .arena__text { display: none; } }

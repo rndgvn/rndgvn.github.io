@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en" data-title-it="rnd · il rumore dei tasti nella voce">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>rnd · keyboard noise in a voice</title>
+  <meta name="description" content="A filter that knows the instant of every key press still cannot take the clicks out of a voice: measurements, oracle tests, and a score that measured the wrong thing.">
+  <meta name="author" content="rnd">
+  <meta name="theme-color" content="#0a0a0a">
+  <link rel="canonical" href="https://rndgvn.github.io/research/keystroke-noise.html">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="rnd">
+  <meta property="og:title" content="rnd · keyboard noise in a voice">
+  <meta property="og:description" content="A filter that knows the instant of every key press still cannot take the clicks out of a voice: measurements, oracle tests, and a score that measured the wrong thing.">
+  <meta property="og:url" content="https://rndgvn.github.io/research/keystroke-noise.html">
+  <meta property="og:image" content="https://rndgvn.github.io/assets/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="citation_title" content="Removing keyboard noise from a voice: why it didn't work">
+  <meta name="citation_author" content="rnd">
+  <meta name="citation_publication_date" content="2026/12/23">
+  <meta name="citation_language" content="en">
+  <link rel="preload" href="../fonts/ibm-plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../fonts/space-grotesk-500-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../css/fonts.css?v=4b5cfeae">
+  <link rel="stylesheet" href="../style.css?v=4b5cfeae">
+  <link rel="stylesheet" href="../css/redact.css?v=4b5cfeae">
+  <link rel="stylesheet" href="../css/paper-local.css?v=4b5cfeae">
+  <link rel="stylesheet" href="../css/paper-noise.css?v=4b5cfeae">
+  <link rel="stylesheet" href="../css/logo.css?v=4b5cfeae">
+  <script>(function(d){d.classList.add("js");try{if(localStorage.getItem("lang")==="it"){d.classList.add("lang-it");d.lang="it"}}catch(e){}})(document.documentElement)</script>
+</head>
+<body>
+
+  <canvas id="bg" aria-hidden="true"></canvas>
+
+  <nav class="nav" aria-label="main">
+    <a class="nav__mark" href="../index.html" aria-label="rnd, home"><svg class="nav-logo" viewBox="0 -58 534 160" aria-hidden="true" focusable="false"><g transform="translate(0 -58) scale(1.333)"><path fill="currentColor" d="M34 66C32 38 48 22 72 22C94 22 106 35 107 51L83 59L46 49L49 67L77 71L71 115L36 105C40 92 35 80 34 66Z"/><path fill="currentColor" d="M87 70L106 65L102 98L85 110Z"/><path class="rl-a" d="M54 56.500L78 63V67.500L56 64.500Z M88 63L105.500 57V61L88 67Z"/><path class="rl-a" d="M88 15C66 -3 22 2 14 40C9 64 18 82 4 104C24 100 31 86 27 66C24 38 44 15 88 15Z"/></g><g transform="translate(188)"><path fill="currentColor" d="M0 100V2H76L50 28A24 24 0 0 0 26 52V100Z"/><path fill="currentColor" transform="translate(88)" d="M0 100V2H52A48 48 0 0 1 100 50V100H74V52A24 24 0 0 0 26 52V100Z"/><path fill="currentColor" fill-rule="evenodd" transform="translate(203)" d="M74 -56L100 -30V100H49A49 49 0 0 1 49 2H74ZM74 28H50A23 23 0 0 0 50 74H74Z"/><path class="rl-a" d="M318 76h24v24h-24z"/></g></svg></a>
+    <a data-scramble href="../index.html">home</a>
+    <a data-scramble href="../projects.html"><span class="en">projects</span><span class="it" lang="it">progetti</span></a>
+    <a data-scramble href="../research.html" aria-current="page"><span class="en">research</span><span class="it" lang="it">ricerche</span></a>
+    <a data-scramble href="../timeline.html"><span class="en">timeline</span><span class="it" lang="it">percorso</span></a>
+    <a class="desk-only" data-scramble href="../arena.html">arena</a>
+    <span class="lang-switch" role="group" aria-label="language / lingua">
+      <button type="button" data-lang="en" aria-pressed="true" title="English" aria-label="English"><svg viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><clipPath id="uk-x"><path d="M30,15h30v15zv15h-30zh-30v-15zv-15h30z"/></clipPath><path d="M0,0v30h60v-30z" fill="#012169"/><path d="M0,0L60,30M60,0L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0L60,30M60,0L0,30" clip-path="url(#uk-x)" stroke="#C8102E" stroke-width="4"/><path d="M30,0v30M0,15h60" stroke="#fff" stroke-width="10"/><path d="M30,0v30M0,15h60" stroke="#C8102E" stroke-width="6"/></svg></button>
+      <button type="button" data-lang="it" aria-pressed="false" title="Italiano" aria-label="Italiano"><svg viewBox="0 0 3 2" preserveAspectRatio="none" aria-hidden="true"><path fill="#009246" d="M0 0h1v2H0z"/><path fill="#fff" d="M1 0h1v2H1z"/><path fill="#ce2b37" d="M2 0h1v2H2z"/></svg></button>
+    </span>
+  </nav>
+
+  <main>
+    <article class="paper en" lang="en">
+      <h1 class="nz-title">Removing keyboard noise from a voice: why it didn't work</h1>
+      <p class="post-meta lede">My filter learned of every key press almost two tenths of a second before the sound of it arrived, and still could not take the clicks out of my voice. Five days of measurements, a score that turned out to measure something else, and what was really missing.</p>
+      <dl class="paper__meta">
+        <dt>author</dt><dd>rnd</dd>
+        <dt>type</dt><dd>lab notes, negative result</dd>
+        <dt>work done</dt><dd><time datetime="2026-12-02">2026-12-02</time> to <time datetime="2026-12-06">2026-12-06</time>, re-analysed on <time datetime="2026-12-22">2026-12-22</time></dd>
+        <dt>published</dt><dd><time datetime="2026-12-23">2026-12-23</time>, version 1.0</dd>
+        <dt>licence</dt><dd><a href="https://creativecommons.org/licenses/by/4.0/" rel="license noreferrer">CC BY 4.0</a></dd>
+      </dl>
+
+      <div class="abstract">
+        <p class="abstract__label">summary</p>
+        <p>During calls the microphone also picks up the clicks of the keys. The computer knows the instant of every key press, so I tried to remove the clicks without using AI. The program waits for each click at the moment it must arrive, measures it and subtracts it from the spectrum, that is, from the sound split into frequency bands.</p>
+        <p>In silence the clicks drop by 19 to 30&nbsp;dB, and by 27 to 30 on a recording the filter had never seen. But 30&nbsp;dB is the limit written into the program, and turning the microphone down for a moment (a plain mute) does better. While I spoke the score was 0.4 to 0.6&nbsp;dB, so I closed the project. A re-analysis shows that the score counted the clicks and my voice together. A perfect filter would have scored 0.06&nbsp;dB at most. Mine scored more because it was cutting pieces of the voice.</p>
+        <p>I measured again with the clicks and the voice kept apart. The filter lowers the clicks by 1.3 to 2.3&nbsp;dB, but the recording that comes out is worse than the one that went in. Telling it the exact instant of each click doesn't lower them any further. Telling it the exact strength of one of the two sounds, the click or the voice, would lower them by 6 to 7&nbsp;dB. So during speech the method doesn't work: it knows when the click arrives, but not how strong it is.</p>
+        <p class="nz-kw"><span>keywords</span> spectral subtraction · keystroke noise · oracle experiment · evaluation · noise gate · negative result</p>
+      </div>
+
+      <h2>1. The question and the idea</h2>
+      <p>I wanted to know whether arithmetic alone, without AI, can remove a noise from a voice when the program knows exactly when the noise arrives. Most noise suppressors have to work out from the sound both when the noise is there and what it is like. With a keyboard the first half is already done, because Windows reports every key press. My microphone is wireless and its sound arrives late, so the report comes almost two tenths of a second before the click. The filter can wait for the click, measure it and subtract it.</p>
+      <p>Few noises give so much warning: if this can work anywhere, it should work here.</p>
+
+      <h2>2. The keyboard and the microphone: three facts</h2>
+      <p>The keyboard is a Logitech G213, the microphone the one on the arm of a SteelSeries Arctis Nova 3P headset. The test program, written in Python for Windows 11, grew out of <a href="../projects.html#instrument"><span class="codename">KeySynth</span></a>, an app of mine that already follows every key press.</p>
+      <ul class="nz-facts">
+        <li><span class="nz-lead">Between sounds, the microphone sends zero.</span> For 83 to 85% of the time the signal is zero, or at most the smallest step of a 16-bit recording. The cause is a noise gate, an automatic switch that closes the channel when no sound is loud enough to keep it open. It sits somewhere between the microphone and Windows. In a pause, whatever isn't zero is a click.</li>
+        <li><span class="nz-lead">The sound arrives late.</span> A click comes 175 to 197&nbsp;ms after its key press, probably because of the radio link (I didn't try a wired microphone to compare). The delay changes between sessions, and by 4 to 6&nbsp;ms from key to key, so every click still has to be looked for.</li>
+        <li><span class="nz-lead">A weaker sound comes before every click.</span> It arrives about 15&nbsp;ms earlier and is at least 30&nbsp;dB weaker. Decibels (dB) compare two energies: 10&nbsp;dB less is a tenth of the energy, 30&nbsp;dB less a thousandth, 6&nbsp;dB less about a quarter. A study of keyboards describes a similar pair, 10&nbsp;ms apart: the finger touches the key, then the key hits the plate beneath&nbsp;<a class="nz-cite" href="#en-ref-3">[3]</a>. That is the likeliest explanation here too.</li>
+      </ul>
+
+      <h2>3. How the filter works</h2>
+      <p>The technique is called spectral subtraction and was published by Boll in 1979&nbsp;<a class="nz-cite" href="#en-ref-1">[1]</a>. The signal is cut into short overlapping time windows, 10.7&nbsp;ms long, one every 2.7&nbsp;ms. Each window is split into narrow frequency bands, from low sounds to high ones. The result is a grid: each cell holds the energy of one band at one moment. From every cell the program subtracts an estimate of the noise. Boll measured the noise while nobody was speaking, and assumed it stayed the same during speech. With a steady noise, like a fan, that is true.</p>
+      <p>In my filter it is the noise that comes and goes. What I measure just before the click, and assume to be steady, is the voice. For each key the program looks for a peak of energy between 1.5 and 12&nbsp;kHz. It looks within 19&nbsp;ms of the expected moment or, if nothing is there, up to 32&nbsp;ms earlier. The spectrum at the peak, that is the energy in each band, gives the strength of the click. The click then fades along a curve learned in the calibration. This is a recording of my keyboard made beforehand: sixteen keys pressed five times each and a typed sentence, about four minutes in all. In every cell where clicks have energy, the power left after the subtraction is</p>
+      <p class="nz-eq"><i>Y</i> − min(4<i>C</i>, <i>Y</i> − 2<i>V</i>)</p>
+      <p><i>Y</i> is the power, or energy, that the microphone picks up in one cell. <i>V</i> is the highest power the same cell had in the 11&nbsp;ms before the click, and stands for the voice. <i>C</i> is the power the click should still have at that moment. “min” means the smaller of the two values. So the program takes away what was added since a moment ago, but never more than a click can contain.</p>
+      <p>The 4 and the 2 are safety margins, so a cell that hasn't at least doubled is left alone. No cell loses more than 30&nbsp;dB, a limit called the floor. Both ideas come from Berouti and colleagues, again in 1979&nbsp;<a class="nz-cite" href="#en-ref-2">[2]</a>. The filter never touches the phase, which says at what point of its swing each wave is. When it believes that nobody is speaking it stops being careful, and lowers everything above the background noise as far as the floor allows. Far from the clicks the signal passes untouched, but 69&nbsp;ms late: a peak can be recognised only once it has passed.</p>
+
+      <h2>4. Lab log</h2>
+      <ol class="nz-log">
+        <li>
+          <h3><span class="nz-when"><time datetime="2026-12-02">2026-12-02</time></span> First version, on synthetic audio</h3>
+          <p>Tested with the synthetic voice of Windows and computer-made clicks, it removes about 9.5&nbsp;dB and looks finished.</p>
+        </li>
+        <li>
+          <h3><span class="nz-when"><time datetime="2026-12-05">2026-12-05</time></span> The real microphone</h3>
+          <p>The calibration finds 111 clicks out of 221. Live, the filter removes 0&nbsp;dB. After the silence of the noise gate it mistakes the weak sound before each click for the click itself, and aims 15&nbsp;ms too early.</p>
+        </li>
+        <li>
+          <h3><span class="nz-when"><time datetime="2026-12-05">2026-12-05</time> and <time datetime="2026-12-06">06</time></span> Version 2</h3>
+          <p>It now looks for the real peak and follows the delay on its own. Isolated clicks drop by about 27&nbsp;dB. Then I type fast, as people really do, and the drop is only 6.</p>
+        </li>
+        <li>
+          <h3><span class="nz-when"><time datetime="2026-12-06">2026-12-06</time>, morning</span> Version 2.1</h3>
+          <p>Four faults corrected. The filter took the end of a click for my voice, and missed early clicks. It chose the wrong peak when a click had two, and jumped to a wrong delay. The same recording now gives 24&nbsp;dB.</p>
+        </li>
+        <li class="nz-aside">
+          <h3><span class="nz-when"><time datetime="2026-12-06">2026-12-06</time></span> A detour: the test with no sound</h3>
+          <p>One live test has no sound. The day before, I had set the volume of the test program to zero in the Windows Game Bar. Windows keeps one volume per program, and the test program and the app it grew out of both run as <code>pythonw.exe</code>. I had silenced both.</p>
+        </li>
+        <li class="nz-key">
+          <h3><span class="nz-when"><time datetime="2026-12-06T14:20">2026-12-06, 14:20</time></span> The deciding test</h3>
+          <p>Two recordings of twenty seconds, typing and talking at once. The score, the drop in energy after the filter, is 0.6 and 0.4&nbsp;dB; in the best half second of a pause, 22. That evening I close the project.</p>
+        </li>
+        <li class="nz-key">
+          <h3><span class="nz-when"><time datetime="2026-12-22">2026-12-22</time></span> The re-analysis</h3>
+          <p>The recordings are analysed again for this page. The score that had closed the project turns out to measure something else. Sections 6 to 8 date from this day, like the mute of Table 1 and the space bar test of section 9.</p>
+        </li>
+      </ol>
+
+      <h2>5. In silence it works, but a mute does better</h2>
+      <p>In silence, version 2.1 looked like a success.</p>
+      <div class="table-wrap"><table class="nz-tab">
+        <caption><span class="nz-n">Table 1.</span> How far the clicks drop in silence, in decibels. Versions 2 and 2.1 were measured on 2026-12-06, the mute on 2026-12-22.</caption>
+        <tr><th>recording</th><th class="num">v2</th><th class="num">v2.1</th><th class="num">mute</th></tr>
+        <tr><td>single keys</td><td class="num">20.5</td><td class="num">28.8</td><td class="num">30.0</td></tr>
+        <tr><td>typed sentence</td><td class="num">8.6</td><td class="num">18.9</td><td class="num">28.3</td></tr>
+        <tr><td>fast typing, live</td><td class="num">5.8</td><td class="num">23.8</td><td class="num">28.1</td></tr>
+        <tr><td>single keys, unseen</td><td class="num">14.8</td><td class="num">29.7</td><td class="num">30.0</td></tr>
+        <tr><td>typed sentence, unseen</td><td class="num">8.9</td><td class="num">26.9</td><td class="num">29.9</td></tr>
+      </table></div>
+      <p>The last two rows come from a recording made after the filter was finished. The filter had never been adjusted to it, so the improvement is real. The number itself says less, because 30&nbsp;dB is just the floor of section 3. When the noise gate sends zeros and nobody speaks, every cell drops to the minimum allowed. With the floor at 15&nbsp;dB, the unseen single keys give 15.0.</p>
+      <p>The last column is a plain mute. It lowers the microphone by 30&nbsp;dB for two tenths of a second around every expected click, and analyses nothing. It beats my filter in every row. In silence there is nothing to separate, so it is enough to know when the click comes.</p>
+
+      <h2>6. While I speak: what the score really measured</h2>
+      <p>The deciding test gave 0.6 and 0.4&nbsp;dB. I read it as “while I speak, the clicks hardly drop”, and closed the project. But the score compares the total energy before and after the filter, in a stretch of about 0.2&nbsp;s around each click. In silence that energy is all click. While I speak it is click plus voice, and the score can't tell them apart.</p>
+      <p>The mistake came out in the re-analysis. A perfect filter, one that removes every click and touches nothing else, lowers the total by</p>
+      <p class="nz-eq">10&nbsp;log<sub>10</sub>(1 + <i>E</i><sub>click</sub>&nbsp;/&nbsp;<i>E</i><sub>voice</sub>)&nbsp;dB</p>
+      <p>and can't do more. <i>E</i> is the energy: the weaker the clicks are next to the voice, the closer the result is to zero. The energy of the clicks is an estimate: the average click of a sentence typed in silence a few minutes earlier, multiplied by the number of key events. The rest counts as voice.</p>
+      <div class="table-wrap"><table class="nz-tab">
+        <caption><span class="nz-n">Table 2.</span> The deciding test, analysed again on 2026-12-22. The energy is measured over 0.21&nbsp;s around each key event (press or release).</caption>
+        <tr><th>recording</th><th class="num">first</th><th class="num">second</th></tr>
+        <tr><td>key events, presses and releases</td><td class="num">124</td><td class="num">276</td></tr>
+        <tr><td>the score: drop in total energy</td><td class="num">0.63&nbsp;dB</td><td class="num">0.42&nbsp;dB</td></tr>
+        <tr><td>the same drop, in percent</td><td class="num">13.5%</td><td class="num">9.1%</td></tr>
+        <tr><td>share of the energy that is click</td><td class="num">0.7%</td><td class="num">1.4%</td></tr>
+        <tr><td>the score of a perfect filter</td><td class="num">0.03&nbsp;dB</td><td class="num">0.06&nbsp;dB</td></tr>
+      </table></div>
+      <p>My filter scored twenty-one times as much as a perfect one in the first recording, and almost seven times in the second. So it must have removed something that isn't a click, and nearly everything else in those recordings is my voice. In the first, a single cut makes up 62% of all the energy removed: 0.31&nbsp;s of my voice, as I start talking again after a pause, lowered by 18&nbsp;dB. In the second the longest cut lasts 0.16&nbsp;s, and a new run of the filter shows what it believed at that moment: that nobody was speaking.</p>
+      <p>A mixture made on purpose confirms it. With a synthetic voice over real clicks, in the same proportions, the score is 0.41 to 0.71&nbsp;dB, and the voice alone loses 0.40 to 0.70, practically the same. The score that closed the project was measuring the damage to my voice.</p>
+
+      <h2>7. The right measurement, and what the filter was missing</h2>
+      <p>The filter and the score had the same defect: neither could tell my voice from a key. The study of mixed sounds, called source separation, has a standard remedy. Start from sounds you also have separately, then measure how much of the unwanted one is left and how much the voice was damaged&nbsp;<a class="nz-cite" href="#en-ref-4">[4]</a>. So other clicks were added to the two deciding recordings, from sentences typed in silence that same day and therefore known exactly. The filter chose how much to lower each cell of the mixture. The same reductions were then applied to the clicks alone and to the voice alone.</p>
+      <p>While I speak, the added clicks are 21 to 24&nbsp;dB weaker than my voice. The filter lowers them by 1.3 to 2.3&nbsp;dB, and the voice by 0.2 to 0.3. But the voice has 130 to 230 times the energy of the clicks, so the little it loses is more than all of them together. By the usual measure, the signal-to-distortion ratio (the clean voice against everything else), the recording comes out 4 to 7&nbsp;dB worse than it went in. The conclusion of 6 December stands, with better evidence.</p>
+      <p>The same method can also say why. In an oracle experiment the filter is told true values that it could never have during a real call, one at a time, to see how much each one helps.</p>
+      <figure class="nz-fig" data-reveal>
+        <p class="nz-fig__group">how far the clicks drop while I speak, when the filter is told…</p>
+        <ul class="nz-dots">
+          <li title="1.27, 1.54, 1.55 and 2.33 dB"><span class="nz-dots__name">nothing: the filter as it was</span><span class="nz-dots__val">1.3–2.3&nbsp;dB</span><span class="nz-dots__track" aria-hidden="true"><i style="--x:1.27"></i><i style="--x:1.54"></i><i style="--x:1.55"></i><i style="--x:2.33"></i></span></li>
+          <li title="1.23, 1.56, 1.78 and 2.64 dB"><span class="nz-dots__name">the exact instant of every click</span><span class="nz-dots__val">1.2–2.6&nbsp;dB</span><span class="nz-dots__track" aria-hidden="true"><i style="--x:1.23"></i><i style="--x:1.56"></i><i style="--x:1.78"></i><i style="--x:2.64"></i></span></li>
+          <li class="nz-on" title="6.95, 7.10, 7.27 and 7.37 dB"><span class="nz-dots__name">how strong the click is in each cell</span><span class="nz-dots__val">6.9–7.4&nbsp;dB</span><span class="nz-dots__track" aria-hidden="true"><i style="--x:6.95"></i><i style="--x:7.10"></i><i style="--x:7.27"></i><i style="--x:7.37"></i></span></li>
+          <li class="nz-on" title="6.26, 6.59, 6.86 and 7.08 dB"><span class="nz-dots__name">how strong the voice is in each cell</span><span class="nz-dots__val">6.3–7.1&nbsp;dB</span><span class="nz-dots__track" aria-hidden="true"><i style="--x:6.26"></i><i style="--x:6.59"></i><i style="--x:6.86"></i><i style="--x:7.08"></i></span></li>
+          <li class="nz-on" title="8.64, 8.90, 9.22 and 9.33 dB"><span class="nz-dots__name">both strengths</span><span class="nz-dots__val">8.6–9.3&nbsp;dB</span><span class="nz-dots__track" aria-hidden="true"><i style="--x:8.64"></i><i style="--x:8.90"></i><i style="--x:9.22"></i><i style="--x:9.33"></i></span></li>
+        </ul>
+        <div class="nz-axis" aria-hidden="true"><span>0</span><span>2</span><span>4</span><span>6</span><span>8</span><span>10&nbsp;dB</span></div>
+        <figcaption><span class="nz-n">Figure 1.</span> How much each piece of information helps. Every dot is one run: two recordings of my voice, each with two sets of added clicks (in the first row two dots coincide). In the last three rows the true value replaces the estimate, without safety margins. Re-analysis of 2026-12-22.</figcaption>
+      </figure>
+      <p>The second row is the surprise. While I speak, the filter finds the right peak for only about one click in three, which looked like the whole problem. Yet even when it is told the exact instant of every click, the clicks don't drop any further. The voice is damaged less, but the recording still comes out worse than it went in.</p>
+      <p>What the filter doesn't know is how to divide each cell. The microphone gives only the total of two unknown numbers, the click and the voice. If the filter is told either one, the clicks drop by 6 to 7&nbsp;dB and the voice stays intact; if it is told both, by about 9. On its own it has to estimate both, and does it badly. The estimate of the click is within 3&nbsp;dB of the truth (between about half and double) in about one cell out of eight. For the voice it is about one out of six.</p>
+      <p>In my notes of 6 December I wrote that the voice covers the clicks. That was wrong. Four fifths of their energy falls in cells where the click is louder than the voice. That is because about 95% of a click lies above 1.5&nbsp;kHz and only 9% of my voice does. (The high sounds can't simply be thrown away: much of what tells one consonant from another is in that 9%.) The phase, the usual objection to spectral subtraction, isn't the problem either. Every row of the figure keeps the phase of the mixture, and in this very task the ear can't tell it from the clean one&nbsp;<a class="nz-cite" href="#en-ref-5">[5]</a>.</p>
+
+      <h2>8. Two solutions that others had already found</h2>
+      <p>The first solution is to know the click. My calibration was an attempt at this, and it couldn't work, because a key never sounds the same twice. The correlation shows it, a number that is 1 when two waveforms have the same shape and 0 when they have nothing in common. Two presses of the same key, aligned as well as possible, reach about 0.33; two different keys reach 0.25, not much less.</p>
+      <p>So it doesn't help to add a recorded click with its waveform upside down, to cancel the new one as noise-cancelling headphones do with engine noise. An average click, made from the other presses of the same key, has a correlation of about 0.4 with the next one. It can remove at most <span class="nz-f">−10&nbsp;log<sub>10</sub>(1&nbsp;−&nbsp;0.4<sup>2</sup>)&nbsp;=&nbsp;0.8&nbsp;dB</span>. To know a click you have to hear it on its own. In 2015 Godsill, Buchner and Skoglund did just that, with a second microphone inside the keyboard&nbsp;<a class="nz-cite" href="#en-ref-6">[6]</a>.</p>
+      <p>The second solution is to know the voice. In 2006 Subramanya, Seltzer and Acero had the same problem, keys typed during speech, and found the clicks as I did, with the key events of the operating system. They judged spectral subtraction unsuitable, because even the same key varies too much. Instead they deleted the few time windows touched by a click and rebuilt them from the ones nearby, with statistics learned from clean speech&nbsp;<a class="nz-cite" href="#en-ref-5">[5]</a>. Their first version repaired the voice so badly that listeners preferred the clicks; the second convinced them. Today's neural networks go much further: DeepFilterNet learned from a collection with more than 750 hours of clean speech&nbsp;<a class="nz-cite" href="#en-ref-7">[7]</a>. My calibration lasted four minutes, without a single second of voice. It taught the program about the keyboard, when it needed to know my voice.</p>
+      <p>For calls I use free programs that were already on my PC and follow this second path: Discord's noise suppression, NVIDIA Broadcast, SteelSeries Sonar with ClearCast AI. None of them has been through these tests.</p>
+
+      <h2>9. Recognising a key from its sound</h2>
+      <p>A key that never sounds the same twice is also hard to recognise. In the three calibrations of 6 December the program named the right key from its sound 61 times out of 323 (29 of 106, 13 of 105, 19 of 112). That is 19%, with a 95% confidence interval of 15 to 24%, the range where the true rate most likely lies. Picking at random among sixteen keys gives 6%, so the sound does say something. But always answering “space bar” would have scored 22%.</p>
+      <p>This doesn't make typing near a microphone safe. In 2004 Asonov and Agrawal named the right key 79% of the time&nbsp;<a class="nz-cite" href="#en-ref-3">[3]</a>. In 2023 Harrison, Toreini and Mehrnezhad reached 95% with a phone next to a laptop, and 93% through a Zoom call&nbsp;<a class="nz-cite" href="#en-ref-8">[8]</a>. The comparison isn't fair, though. They had 100 and 25 recorded presses per key, and neural networks to learn from them; I had five, and an average spectrum. They tested keys pressed one at a time; I tested a typed sentence, where each sound overlaps the next. And my microphone has a noise gate and is made to pick up one mouth. The 19% measures my program, not what a better one could recognise.</p>
+
+      <h2>10. Limitations</h2>
+      <ul>
+        <li>One person, one keyboard, one headset. All the recordings analysed again here were made on the same day. In the two deciding ones my voice is there for only 23 to 34% of the time.</li>
+        <li>The energy of the clicks in the deciding test is an estimate. To explain the whole drop, they would have to be 13&nbsp;dB louder in the first recording, and 8&nbsp;dB in the second, than those I had typed a few minutes before. The ones that fall in the pauses match the estimate to within 2&nbsp;dB.</li>
+        <li>The four runs of Figure 1 share two recordings of my voice and two sets of clicks, so they are not four independent tests. The clicks already in the recordings count as voice.</li>
+        <li>There was no listening test. Decibels measure energy, not how a voice sounds to a person.</li>
+      </ul>
+
+      <h2>11. What I learned</h2>
+      <p>Before believing a score, work out what a perfect system would get and what a very simple one would get. In silence, a mute beat my filter. During speech, even a perfect filter would have scored almost zero.</p>
+      <p>The other lesson is to read first. The 2006 paper contains my idea, and says on its first page why my method wouldn't be enough.</p>
+      <p>Knowing when a key is pressed can still be useful, for a different job. If I try again I'll use a trained model such as DeepFilterNet, switched on only when a key goes down. The timing can't clean a voice, but it is the best way to know when to leave it alone.</p>
+
+      <h2>References</h2>
+      <ol class="nz-refs">
+        <li id="en-ref-1"><span>[1]</span><p>S. F. Boll (1979). <a href="https://doi.org/10.1109/TASSP.1979.1163209" rel="noreferrer">Suppression of acoustic noise in speech using spectral subtraction</a>. <i>IEEE Transactions on Acoustics, Speech, and Signal Processing</i> 27(2), 113–120.</p></li>
+        <li id="en-ref-2"><span>[2]</span><p>M. Berouti, R. Schwartz, J. Makhoul (1979). <a href="https://doi.org/10.1109/ICASSP.1979.1170788" rel="noreferrer">Enhancement of speech corrupted by acoustic noise</a>. <i>ICASSP ’79</i>, 208–211.</p></li>
+        <li id="en-ref-3"><span>[3]</span><p>D. Asonov, R. Agrawal (2004). <a href="https://doi.org/10.1109/SECPRI.2004.1301311" rel="noreferrer">Keyboard acoustic emanations</a>. <i>IEEE Symposium on Security and Privacy</i>, 3–11.</p></li>
+        <li id="en-ref-4"><span>[4]</span><p>E. Vincent, R. Gribonval, C. Févotte (2006). <a href="https://doi.org/10.1109/TSA.2005.858005" rel="noreferrer">Performance measurement in blind audio source separation</a>. <i>IEEE Transactions on Audio, Speech and Language Processing</i> 14(4), 1462–1469.</p></li>
+        <li id="en-ref-5"><span>[5]</span><p>A. Subramanya, M. L. Seltzer, A. Acero (2006). <a href="https://www.microsoft.com/en-us/research/wp-content/uploads/2007/05/2006-mseltzer-interspeech.pdf" rel="noreferrer">Automatic removal of typed keystrokes from speech signals</a>. <i>Interspeech 2006</i>, 261–264.</p></li>
+        <li id="en-ref-6"><span>[6]</span><p>S. Godsill, H. Buchner, J. Skoglund (2015). <a href="https://doi.org/10.1109/ICASSP.2015.7177995" rel="noreferrer">Detection and suppression of keyboard transient noise in audio streams with auxiliary keybed microphone</a>. <i>ICASSP 2015</i>, 379–383.</p></li>
+        <li id="en-ref-7"><span>[7]</span><p>H. Schröter, A. N. Escalante-B., T. Rosenkranz, A. Maier (2022). <a href="https://arxiv.org/abs/2110.05588" rel="noreferrer">DeepFilterNet: a low complexity speech enhancement framework for full-band audio based on deep filtering</a>. <i>ICASSP 2022</i>.</p></li>
+        <li id="en-ref-8"><span>[8]</span><p>J. Harrison, E. Toreini, M. Mehrnezhad (2023). <a href="https://arxiv.org/abs/2308.01074" rel="noreferrer">A practical deep learning-based acoustic side channel attack on keyboards</a>. <i>IEEE European Symposium on Security and Privacy Workshops</i>.</p></li>
+      </ol>
+
+      <hr>
+      <h2>Data and code availability</h2>
+      <p>The recordings contain my voice and will not be published. The code, measuring scripts included, is not public yet.</p>
+
+      <h2>How to cite</h2>
+      <p class="small">rnd (2026). <i>Removing keyboard noise from a voice: why it didn't work</i>. Lab notes, version 1.0. https://rndgvn.github.io/research/<wbr>keystroke-noise.html</p>
+
+    <div class="cite"><button type="button" data-copy>copy</button><pre>@misc{rnd2026keynoise,
+  author       = {rnd},
+  title        = {Removing keyboard noise from a voice: why it didn't work},
+  year         = {2026},
+  month        = dec,
+  howpublished = {\url{https://rndgvn.github.io/research/keystroke-noise.html}},
+  note         = {Lab notes (negative result), version 1.0}
+}</pre></div>
+
+      <h2>How this was made</h2>
+      <p>The idea, the tests on my own hardware and the decision to stop are mine. The code and the measurements, including the score I misread, were made with Claude, an AI assistant by Anthropic. The re-analysis of 22 December, the search for earlier studies and this text, from first draft to revision, are also Claude's work.</p>
+
+      <h2>Changes</h2>
+      <ul class="small">
+        <li>1.0, 2026-12-23: first public version, in English and Italian, drawn from the lab notes of 2026-12-06 and the re-analysis of 2026-12-22.</li>
+      </ul>
+
+    </article>
+    <article class="paper it" lang="it">
+      <h1 class="nz-title">Togliere il rumore dei tasti dalla voce: perché non ha funzionato</h1>
+      <p class="post-meta lede">Il mio filtro sapeva di ogni tasto quasi due decimi di secondo prima che ne arrivasse il suono, eppure non è riuscito a togliere i clic dalla mia voce. Cinque giorni di misure, un punteggio che misurava tutt'altro, e quello che mancava davvero.</p>
+      <dl class="paper__meta">
+        <dt>autore</dt><dd>rnd</dd>
+        <dt>tipo</dt><dd>appunti di laboratorio, risultato negativo</dd>
+        <dt>periodo</dt><dd>dal <time datetime="2026-12-02">2026-12-02</time> al <time datetime="2026-12-06">2026-12-06</time>, rianalisi il <time datetime="2026-12-22">2026-12-22</time></dd>
+        <dt>pubblicato</dt><dd><time datetime="2026-12-23">2026-12-23</time>, versione 1.0</dd>
+        <dt>licenza</dt><dd><a href="https://creativecommons.org/licenses/by/4.0/deed.it" rel="license noreferrer">CC BY 4.0</a></dd>
+      </dl>
+
+      <div class="abstract">
+        <p class="abstract__label">sintesi</p>
+        <p>Durante le chiamate il microfono sente anche i clic dei tasti. Il computer sa in quale istante viene premuto ogni tasto, quindi ho provato a togliere i clic senza usare l'IA. Il programma aspetta ogni clic nel momento in cui deve arrivare, lo misura e lo sottrae dallo spettro, cioè dal suono diviso in bande di frequenza.</p>
+        <p>Nel silenzio i clic calano di <span class="nz-nb">19-30&nbsp;dB</span>, e di <span class="nz-nb">27-30</span> su una registrazione che il filtro non aveva mai visto. Però 30&nbsp;dB è il limite scritto nel programma, e abbassare il microfono per un attimo (un semplice <i lang="en">mute</i>) fa di meglio. Mentre parlavo il punteggio era di <span class="nz-nb">0,4-0,6&nbsp;dB</span>, così ho chiuso il progetto. Una rianalisi mostra che quel punteggio contava insieme i clic e la mia voce. Un filtro perfetto avrebbe preso al massimo 0,06&nbsp;dB. Il mio ne aveva presi di più perché tagliava pezzi della voce.</p>
+        <p>Ho rifatto la misura tenendo separati i clic e la voce. Il filtro abbassa i clic di <span class="nz-nb">1,3-2,3&nbsp;dB</span>, ma la registrazione che esce è peggiore di quella che entra. Dirgli l'istante esatto di ogni clic non li fa calare di più. Dirgli la forza esatta di uno dei due suoni, il clic o la voce, li farebbe calare di 6-7&nbsp;dB. Quindi mentre si parla il metodo non funziona: sa quando arriva il clic, ma non quanto è forte.</p>
+        <p class="nz-kw"><span>parole chiave</span> sottrazione spettrale · rumore dei tasti · prova con oracolo · valutazione · <i lang="en">noise gate</i> · risultato negativo</p>
+      </div>
+
+      <h2>1. La domanda e l'idea</h2>
+      <p>Volevo capire se la sola aritmetica, senza IA, può togliere un rumore da una voce quando il programma sa esattamente in che momento arriva. Di solito un programma che toglie i rumori deve capire dal suono sia quando c'è il rumore, sia com'è fatto. Con una tastiera la prima metà del lavoro è già fatta, perché Windows segnala ogni tasto premuto. Il mio microfono è senza fili e il suo suono arriva in ritardo, quindi la segnalazione precede il clic di quasi due decimi di secondo. Il filtro può aspettare il clic, misurarlo e sottrarlo.</p>
+      <p>Pochi rumori avvisano con tanto anticipo: se questo metodo può funzionare da qualche parte, deve funzionare qui.</p>
+
+      <h2>2. Tastiera e microfono: tre cose da sapere</h2>
+      <p>La tastiera è una Logitech G213, il microfono quello ad asta delle mie cuffie SteelSeries Arctis Nova 3P. Il programma di prova, scritto in Python per Windows 11, è nato da <a href="../projects.html#instrument"><span class="codename">KeySynth</span></a>, una mia app che segue già ogni tasto premuto.</p>
+      <ul class="nz-facts">
+        <li><span class="nz-lead">Tra un suono e l'altro il microfono manda zero.</span> Per l'<span class="nz-nb">83-85%</span> del tempo il segnale è zero, o al massimo il gradino più piccolo di una registrazione a 16 bit. La causa è un <i lang="en">noise gate</i>, un interruttore automatico che chiude il canale quando nessun suono è abbastanza forte da tenerlo aperto. Si trova da qualche parte tra il microfono e Windows. In una pausa, tutto quello che non è zero è un clic.</li>
+        <li><span class="nz-lead">Il suono arriva in ritardo.</span> Il clic arriva da 175 a 197&nbsp;ms dopo la pressione del tasto, probabilmente per il collegamento radio (non ho fatto il confronto con un microfono a filo). Il ritardo cambia da una sessione all'altra, e di <span class="nz-nb">4-6&nbsp;ms</span> da un tasto all'altro, quindi ogni clic va comunque cercato.</li>
+        <li><span class="nz-lead">Prima di ogni clic c'è un suono più debole.</span> Arriva circa 15&nbsp;ms prima ed è più debole di almeno 30&nbsp;dB. I decibel (dB) confrontano due energie: 10&nbsp;dB in meno sono un decimo dell'energia, 30&nbsp;dB in meno un millesimo, 6&nbsp;dB in meno circa un quarto. Uno studio sulle tastiere descrive una coppia simile, a 10&nbsp;ms di distanza: il dito tocca il tasto, poi il tasto batte sul fondo&nbsp;<a class="nz-cite" href="#it-ref-3">[3]</a>. È la spiegazione più probabile anche qui.</li>
+      </ul>
+
+      <h2>3. Come funziona il filtro</h2>
+      <p>La tecnica si chiama sottrazione spettrale, e l'ha pubblicata Boll nel 1979&nbsp;<a class="nz-cite" href="#it-ref-1">[1]</a>. Il segnale viene tagliato in finestre di tempo brevi e sovrapposte, lunghe 10,7&nbsp;ms, una ogni 2,7. Ogni finestra viene divisa in bande di frequenza strette, dai suoni gravi agli acuti. Ne esce una griglia: ogni cella contiene l'energia di una banda in un certo momento. Da ogni cella il programma sottrae una stima del rumore. Boll misurava il rumore mentre nessuno parlava, e supponeva che restasse uguale durante il parlato. Con il rumore costante di un ventilatore è vero.</p>
+      <p>Nel mio filtro è il rumore che va e viene. Quello che misuro un attimo prima del clic, e che suppongo costante, è la voce. Per ogni tasto il programma cerca un picco di energia tra 1,5 e 12&nbsp;kHz. Lo cerca entro 19&nbsp;ms dal momento previsto o, se lì non c'è, fino a 32&nbsp;ms prima. Lo spettro nel punto del picco, cioè l'energia in ogni banda, dice quanto è forte il clic. Il clic poi si spegne lungo una curva imparata con la calibrazione. È una registrazione della mia tastiera fatta prima: sedici tasti premuti cinque volte ciascuno e una frase scritta, circa quattro minuti in tutto. In ogni cella in cui i clic hanno energia, la potenza che resta dopo la sottrazione è</p>
+      <p class="nz-eq"><i>Y</i> − min(4<i>C</i>, <i>Y</i> − 2<i>V</i>)</p>
+      <p><i>Y</i> è la potenza, cioè l'energia, che il microfono sente in una cella. <i>V</i> è la potenza più alta che la stessa cella aveva negli 11&nbsp;ms prima del clic, e rappresenta la voce. <i>C</i> è la potenza che il clic dovrebbe avere ancora in quel momento. «min» indica il più piccolo dei due valori. Quindi il programma toglie quello che si è aggiunto rispetto a un attimo prima, ma mai più di quanto può contenere un clic.</p>
+      <p>Il 4 e il 2 sono margini di sicurezza, quindi una cella che non è almeno raddoppiata non viene toccata. Nessuna cella perde più di 30&nbsp;dB, un limite detto soglia minima. Le due idee vengono da Berouti e colleghi, sempre nel 1979&nbsp;<a class="nz-cite" href="#it-ref-2">[2]</a>. Il filtro non tocca mai la fase, che dice a che punto dell'oscillazione si trova ogni onda. Quando crede che nessuno stia parlando smette di essere prudente, e abbassa tutto quello che supera il rumore di fondo, fin dove la soglia lo permette. Lontano dai clic il segnale passa intatto, ma con 69&nbsp;ms di ritardo: un picco si riconosce solo dopo che è passato.</p>
+
+      <h2>4. Diario di laboratorio</h2>
+      <ol class="nz-log">
+        <li>
+          <h3><span class="nz-when"><time datetime="2026-12-02">2026-12-02</time></span> Prima versione, su audio sintetico</h3>
+          <p>Provata con la voce sintetica di Windows e con clic creati dal computer, toglie circa 9,5&nbsp;dB e sembra finita.</p>
+        </li>
+        <li>
+          <h3><span class="nz-when"><time datetime="2026-12-05">2026-12-05</time></span> Il microfono vero</h3>
+          <p>La calibrazione trova 111 clic su 221. Dal vivo il filtro toglie 0&nbsp;dB. Dopo il silenzio del <i lang="en">noise gate</i> scambia il suono debole che precede ogni clic per il clic vero, e mira 15&nbsp;ms troppo presto.</p>
+        </li>
+        <li>
+          <h3><span class="nz-when"><time datetime="2026-12-05">2026-12-05</time> e <time datetime="2026-12-06">06</time></span> Versione 2</h3>
+          <p>Ora cerca il picco vero e segue il ritardo da sola. I clic isolati calano di circa 27&nbsp;dB. Poi scrivo in fretta, come si scrive davvero, e il calo è solo di 6.</p>
+        </li>
+        <li>
+          <h3><span class="nz-when"><time datetime="2026-12-06">2026-12-06</time>, mattina</span> Versione 2.1</h3>
+          <p>Quattro difetti corretti. Il filtro scambiava la fine di un clic per la mia voce, e non trovava i clic in anticipo. Sceglieva il picco sbagliato quando un clic ne aveva due, e saltava a un ritardo errato. La stessa registrazione ora dà 24&nbsp;dB.</p>
+        </li>
+        <li class="nz-aside">
+          <h3><span class="nz-when"><time datetime="2026-12-06">2026-12-06</time></span> Una deviazione: la prova senza audio</h3>
+          <p>In una prova dal vivo non si sente niente. Il giorno prima avevo messo a zero il volume del programma di prova nella Game Bar di Windows. Windows tiene un solo volume per programma, e il programma di prova e l'app da cui è nato girano entrambi come <code>pythonw.exe</code>. Li avevo ammutoliti tutti e due.</p>
+        </li>
+        <li class="nz-key">
+          <h3><span class="nz-when"><time datetime="2026-12-06T14:20">2026-12-06, 14:20</time></span> La prova decisiva</h3>
+          <p>Due registrazioni di venti secondi, scrivendo e parlando insieme. Il punteggio, cioè il calo di energia dopo il filtro, è di 0,6 e 0,4&nbsp;dB; nel mezzo secondo migliore di una pausa, di 22. La sera chiudo il progetto.</p>
+        </li>
+        <li class="nz-key">
+          <h3><span class="nz-when"><time datetime="2026-12-22">2026-12-22</time></span> La rianalisi</h3>
+          <p>Le registrazioni vengono analizzate di nuovo per questa pagina. Si scopre che il punteggio che aveva chiuso il progetto misurava un'altra cosa. Le sezioni da 6 a 8 sono di questo giorno, come il <i lang="en">mute</i> della tabella 1 e la prova della barra spaziatrice nella sezione 9.</p>
+        </li>
+      </ol>
+
+      <h2>5. Nel silenzio funziona, ma un <i lang="en">mute</i> fa di meglio</h2>
+      <p>Nel silenzio la versione 2.1 sembrava un successo.</p>
+      <div class="table-wrap"><table class="nz-tab">
+        <caption><span class="nz-n">Tabella 1.</span> Di quanto calano i clic nel silenzio, in decibel. Le versioni 2 e 2.1 sono state misurate il 2026-12-06, il <i lang="en">mute</i> il 2026-12-22.</caption>
+        <tr><th>registrazione</th><th class="num">v2</th><th class="num">v2.1</th><th class="num"><i lang="en">mute</i></th></tr>
+        <tr><td>tasti singoli</td><td class="num">20,5</td><td class="num">28,8</td><td class="num">30,0</td></tr>
+        <tr><td>frase scritta</td><td class="num">8,6</td><td class="num">18,9</td><td class="num">28,3</td></tr>
+        <tr><td>scrittura veloce, dal vivo</td><td class="num">5,8</td><td class="num">23,8</td><td class="num">28,1</td></tr>
+        <tr><td>tasti singoli, mai visti</td><td class="num">14,8</td><td class="num">29,7</td><td class="num">30,0</td></tr>
+        <tr><td>frase scritta, mai vista</td><td class="num">8,9</td><td class="num">26,9</td><td class="num">29,9</td></tr>
+      </table></div>
+      <p>Le ultime due righe vengono da una registrazione fatta a filtro già finito, quindi mai usata per regolarlo: il miglioramento è vero. La cifra in sé dice meno, perché 30&nbsp;dB è la soglia minima della sezione 3. Se il <i lang="en">noise gate</i> manda zeri e nessuno parla, ogni cella scende al minimo consentito. Con la soglia a 15&nbsp;dB, i tasti singoli mai visti danno 15,0.</p>
+      <p>L'ultima colonna è un semplice <i lang="en">mute</i>. Abbassa il microfono di 30&nbsp;dB per due decimi di secondo attorno a ogni clic previsto, e non analizza nulla. Batte il mio filtro in tutte le righe. Nel silenzio non c'è niente da separare, quindi basta sapere quando arriva il clic.</p>
+
+      <h2>6. Mentre parlo: che cosa misurava davvero il punteggio</h2>
+      <p>La prova decisiva ha dato 0,6 e 0,4&nbsp;dB. L'ho letto così: «mentre parlo, i clic quasi non calano», e ho chiuso il progetto. Ma il punteggio confronta l'energia totale prima e dopo il filtro, in un intervallo di circa 0,2&nbsp;s attorno a ogni clic. Nel silenzio quell'energia è tutta clic. Mentre parlo è clic più voce, e il punteggio non li distingue.</p>
+      <p>L'errore è venuto fuori nella rianalisi. Un filtro perfetto, che toglie ogni clic e non tocca altro, abbassa il totale di</p>
+      <p class="nz-eq">10&nbsp;log<sub>10</sub>(1 + <i>E</i><sub>clic</sub>&nbsp;/&nbsp;<i>E</i><sub>voce</sub>)&nbsp;dB</p>
+      <p>e di più non può. <i>E</i> indica l'energia: più i clic sono deboli rispetto alla voce, più il risultato si avvicina a zero. L'energia dei clic è una stima: il clic medio di una frase scritta in silenzio pochi minuti prima, moltiplicato per il numero di eventi. Il resto conta come voce.</p>
+      <div class="table-wrap"><table class="nz-tab">
+        <caption><span class="nz-n">Tabella 2.</span> La prova decisiva, analizzata di nuovo il 2026-12-22. L'energia è misurata per 0,21&nbsp;s attorno a ogni evento della tastiera (pressione o rilascio).</caption>
+        <tr><th>registrazione</th><th class="num">prima</th><th class="num">seconda</th></tr>
+        <tr><td>eventi: pressioni e rilasci</td><td class="num">124</td><td class="num">276</td></tr>
+        <tr><td>il punteggio: calo dell'energia totale</td><td class="num">0,63&nbsp;dB</td><td class="num">0,42&nbsp;dB</td></tr>
+        <tr><td>lo stesso calo, in percentuale</td><td class="num">13,5%</td><td class="num">9,1%</td></tr>
+        <tr><td>quota dell'energia che è clic</td><td class="num">0,7%</td><td class="num">1,4%</td></tr>
+        <tr><td>il punteggio di un filtro perfetto</td><td class="num">0,03&nbsp;dB</td><td class="num">0,06&nbsp;dB</td></tr>
+      </table></div>
+      <p>Il mio filtro ha un punteggio pari a ventun volte quello di un filtro perfetto nella prima registrazione, e a quasi sette volte nella seconda. Deve quindi aver tolto qualcosa che non è un clic, e quasi tutto il resto, in quelle registrazioni, è la mia voce. Nella prima un solo taglio vale il 62% di tutta l'energia tolta: 0,31&nbsp;s della mia voce, mentre ricomincio a parlare dopo una pausa, abbassati di 18&nbsp;dB. Nella seconda il taglio più lungo dura 0,16&nbsp;s, e rifacendo girare il filtro si vede che cosa credeva in quel momento: che nessuno stesse parlando.</p>
+      <p>Una miscela fatta apposta lo conferma. Con una voce sintetica sopra clic veri, nelle stesse proporzioni, il punteggio va da 0,41 a 0,71&nbsp;dB, e la sola voce perde da 0,40 a 0,70, in pratica lo stesso. Il punteggio che ha chiuso il progetto misurava il danno alla mia voce.</p>
+
+      <h2>7. La misura giusta, e che cosa mancava al filtro</h2>
+      <p>Il filtro e il punteggio avevano lo stesso difetto: nessuno dei due distingueva la mia voce da un tasto. Lo studio dei suoni mescolati, detto separazione delle sorgenti, ha un rimedio collaudato. Si parte da suoni che si hanno anche separati, poi si misura quanto resta di quello da togliere e quanto si è rovinata la voce&nbsp;<a class="nz-cite" href="#it-ref-4">[4]</a>. Alle due registrazioni decisive sono stati quindi aggiunti altri clic, presi da frasi scritte in silenzio quello stesso giorno e perciò noti con esattezza. Il filtro ha scelto di quanto abbassare ogni cella della miscela. Le stesse riduzioni sono state poi applicate ai clic da soli e alla voce da sola.</p>
+      <p>Mentre parlo, i clic aggiunti sono più deboli della mia voce di <span class="nz-nb">21-24&nbsp;dB</span>. Il filtro li abbassa di <span class="nz-nb">1,3-2,3&nbsp;dB</span>, e abbassa la voce di <span class="nz-nb">0,2-0,3</span>. Però la voce ha da 130 a 230 volte l'energia dei clic, quindi il poco che perde è più di tutti loro messi insieme. Secondo la misura usata di solito, il rapporto segnale-distorsione (la voce pulita contro tutto il resto), la registrazione esce peggiore di <span class="nz-nb">4-7&nbsp;dB</span> rispetto a com'era entrata. La conclusione del 6 dicembre resta valida, con prove migliori.</p>
+      <p>Lo stesso metodo può dire anche il perché. In una prova con oracolo al filtro si danno, uno alla volta, valori veri che durante una chiamata non potrebbe mai avere, per vedere quanto aiuta ciascuno.</p>
+      <figure class="nz-fig" data-reveal>
+        <p class="nz-fig__group">di quanto calano i clic mentre parlo, se al filtro si dice…</p>
+        <ul class="nz-dots">
+          <li title="1,27; 1,54; 1,55; 2,33 dB"><span class="nz-dots__name">niente: il filtro com'era</span><span class="nz-dots__val">1,3–2,3&nbsp;dB</span><span class="nz-dots__track" aria-hidden="true"><i style="--x:1.27"></i><i style="--x:1.54"></i><i style="--x:1.55"></i><i style="--x:2.33"></i></span></li>
+          <li title="1,23; 1,56; 1,78; 2,64 dB"><span class="nz-dots__name">l'istante esatto di ogni clic</span><span class="nz-dots__val">1,2–2,6&nbsp;dB</span><span class="nz-dots__track" aria-hidden="true"><i style="--x:1.23"></i><i style="--x:1.56"></i><i style="--x:1.78"></i><i style="--x:2.64"></i></span></li>
+          <li class="nz-on" title="6,95; 7,10; 7,27; 7,37 dB"><span class="nz-dots__name">la forza del clic in ogni cella</span><span class="nz-dots__val">6,9–7,4&nbsp;dB</span><span class="nz-dots__track" aria-hidden="true"><i style="--x:6.95"></i><i style="--x:7.10"></i><i style="--x:7.27"></i><i style="--x:7.37"></i></span></li>
+          <li class="nz-on" title="6,26; 6,59; 6,86; 7,08 dB"><span class="nz-dots__name">la forza della voce in ogni cella</span><span class="nz-dots__val">6,3–7,1&nbsp;dB</span><span class="nz-dots__track" aria-hidden="true"><i style="--x:6.26"></i><i style="--x:6.59"></i><i style="--x:6.86"></i><i style="--x:7.08"></i></span></li>
+          <li class="nz-on" title="8,64; 8,90; 9,22; 9,33 dB"><span class="nz-dots__name">tutte e due le forze</span><span class="nz-dots__val">8,6–9,3&nbsp;dB</span><span class="nz-dots__track" aria-hidden="true"><i style="--x:8.64"></i><i style="--x:8.90"></i><i style="--x:9.22"></i><i style="--x:9.33"></i></span></li>
+        </ul>
+        <div class="nz-axis" aria-hidden="true"><span>0</span><span>2</span><span>4</span><span>6</span><span>8</span><span>10&nbsp;dB</span></div>
+        <figcaption><span class="nz-n">Figura 1.</span> Quanto aiuta ciascuna informazione. Ogni punto è una prova: due registrazioni della mia voce, ciascuna con due serie di clic aggiunti (nella prima riga due punti coincidono). Nelle ultime tre righe il valore vero prende il posto della stima, senza margini di sicurezza. Rianalisi del 2026-12-22.</figcaption>
+      </figure>
+      <p>La sorpresa è la seconda riga. Mentre parlo, il filtro trova il picco giusto solo per un clic su tre, circa, e sembrava che il problema fosse tutto lì. Invece, anche quando gli si dice l'istante esatto di ogni clic, i clic non calano di più. La voce si rovina meno, ma la registrazione esce ancora peggiore di com'era entrata.</p>
+      <p>Quello che il filtro non sa è come dividere ogni cella. Il microfono dà solo la somma di due numeri sconosciuti, il clic e la voce. Se al filtro si dice uno dei due, i clic calano di <span class="nz-nb">6-7&nbsp;dB</span> e la voce resta intatta; se si dicono entrambi, calano di circa 9. Da solo deve stimarli tutti e due, e lo fa male. La stima del clic è entro 3&nbsp;dB dal valore vero (tra circa la metà e il doppio) in una cella su otto, circa. Per la voce succede in una su sei.</p>
+      <p>Nei miei appunti del 6 dicembre avevo scritto che la voce copre i clic. Era sbagliato. Quattro quinti della loro energia cadono in celle dove il clic è più forte della voce. Il motivo è che circa il 95% di un clic sta sopra 1,5&nbsp;kHz, e della mia voce solo il 9%. (Gli acuti non si possono semplicemente buttare via: in quel 9% c'è molto di ciò che distingue una consonante dall'altra.) Non c'entra nemmeno la fase, l'obiezione più comune alla sottrazione spettrale. Ogni riga della figura conserva la fase della miscela, e proprio in questo compito l'orecchio non la distingue da quella pulita&nbsp;<a class="nz-cite" href="#it-ref-5">[5]</a>.</p>
+
+      <h2>8. Due soluzioni già trovate da altri</h2>
+      <p>La prima soluzione è conoscere il clic. La mia calibrazione ci provava e non poteva riuscirci, perché un tasto non suona mai due volte allo stesso modo. Lo dice la correlazione, un numero che vale 1 quando due forme d'onda sono uguali e 0 quando non hanno niente in comune. Due pressioni dello stesso tasto, allineate nel modo migliore, arrivano a circa 0,33; due tasti diversi a 0,25, non molto meno.</p>
+      <p>Quindi non serve aggiungere un clic registrato con la forma d'onda capovolta, per annullare quello nuovo come fanno le cuffie a cancellazione del rumore con il rombo di un motore. Un clic medio, ricavato dalle altre pressioni dello stesso tasto, ha con la successiva una correlazione di circa 0,4. Può togliere al massimo <span class="nz-f">−10&nbsp;log<sub>10</sub>(1&nbsp;−&nbsp;0,4<sup>2</sup>)&nbsp;=&nbsp;0,8&nbsp;dB</span>. Per conoscere un clic bisogna sentirlo da solo. Nel 2015 Godsill, Buchner e Skoglund hanno fatto proprio questo, con un secondo microfono dentro la tastiera&nbsp;<a class="nz-cite" href="#it-ref-6">[6]</a>.</p>
+      <p>La seconda soluzione è conoscere la voce. Nel 2006 Subramanya, Seltzer e Acero avevano il mio stesso problema, i tasti battuti mentre qualcuno parla, e trovavano i clic come me, con gli eventi di tastiera del sistema operativo. Giudicavano la sottrazione spettrale inadatta, perché anche lo stesso tasto varia troppo. Hanno invece cancellato le poche finestre toccate da un clic, e le hanno ricostruite da quelle vicine con statistiche imparate su voce pulita&nbsp;<a class="nz-cite" href="#it-ref-5">[5]</a>. La loro prima versione riparava la voce così male che gli ascoltatori preferivano i clic; la seconda li ha convinti. Le reti neurali di oggi vanno molto più avanti: DeepFilterNet ha imparato da una raccolta con più di 750 ore di parlato pulito&nbsp;<a class="nz-cite" href="#it-ref-7">[7]</a>. La mia calibrazione durava quattro minuti, senza un solo secondo di voce. Insegnava al programma com'è fatta la tastiera, ma a lui serviva conoscere la mia voce.</p>
+      <p>Per le chiamate uso programmi gratuiti che erano già sul mio PC e seguono questa seconda strada: la soppressione del rumore di Discord, NVIDIA Broadcast, SteelSeries Sonar con ClearCast AI. Nessuno di loro è passato per queste prove.</p>
+
+      <h2>9. Riconoscere un tasto dal suono</h2>
+      <p>Un tasto che non suona mai due volte allo stesso modo è anche difficile da riconoscere. Nelle tre calibrazioni del 6 dicembre il programma ha indovinato il tasto dal suono 61 volte su 323 (29 su 106, 13 su 105, 19 su 112). È il 19%, con un intervallo di confidenza al 95% da 15 a 24%: la percentuale vera sta molto probabilmente lì in mezzo. Tirando a sorte fra sedici tasti si arriva al 6%, quindi il suono qualcosa dice. Ma un programma che rispondesse sempre «barra spaziatrice» avrebbe fatto il 22%.</p>
+      <p>Questo non rende sicuro scrivere vicino a un microfono. Nel 2004 Asonov e Agrawal riconoscevano il tasto giusto il 79% delle volte&nbsp;<a class="nz-cite" href="#it-ref-3">[3]</a>. Nel 2023 Harrison, Toreini e Mehrnezhad sono arrivati al 95% con un telefono accanto a un portatile, e al 93% attraverso una chiamata su Zoom&nbsp;<a class="nz-cite" href="#it-ref-8">[8]</a>. Il confronto però non è alla pari. Loro avevano 100 e 25 pressioni registrate per tasto, e reti neurali per impararle; io cinque, e uno spettro medio. Loro provavano tasti premuti uno alla volta; io una frase scritta di seguito, dove ogni suono si sovrappone al successivo. E il mio microfono ha un <i lang="en">noise gate</i> ed è fatto per prendere una bocca sola. Quel 19% misura il mio programma, non quello che potrebbe riconoscere uno migliore.</p>
+
+      <h2>10. Limiti</h2>
+      <ul>
+        <li>Una persona, una tastiera, un paio di cuffie. Tutte le registrazioni analizzate di nuovo qui sono dello stesso giorno. Nelle due decisive la mia voce c'è solo per il <span class="nz-nb">23-34%</span> del tempo.</li>
+        <li>L'energia dei clic nella prova decisiva è una stima. Per spiegare tutto il calo avrebbero dovuto essere più forti di 13&nbsp;dB nella prima registrazione, e di 8 nella seconda, rispetto a quelli battuti pochi minuti prima. Quelli che cadono nelle pause concordano con la stima entro 2&nbsp;dB.</li>
+        <li>Le quattro prove della figura 1 condividono due registrazioni della mia voce e due serie di clic, quindi non sono indipendenti l'una dall'altra. I clic già presenti nelle registrazioni contano come voce.</li>
+        <li>Non c'è stata una prova d'ascolto. I decibel misurano l'energia, non come suona una voce a chi la sente.</li>
+      </ul>
+
+      <h2>11. Che cosa ho imparato</h2>
+      <p>Prima di credere a un punteggio conviene calcolare quanto prenderebbe un sistema perfetto, e quanto uno molto semplice. Nel silenzio un <i lang="en">mute</i> batteva il mio filtro. Mentre parlavo, anche un filtro perfetto avrebbe preso quasi zero.</p>
+      <p>L'altra lezione è leggere prima. L'articolo del 2006 contiene la mia idea, e già nella prima pagina dice perché il mio metodo non sarebbe bastato.</p>
+      <p>Sapere quando viene premuto un tasto può ancora servire, ma per un altro lavoro. Se ci riproverò userò un modello addestrato come DeepFilterNet, acceso solo quando si abbassa un tasto. Conoscere l'istante non ripulisce una voce, però è il modo migliore per sapere quando lasciarla com'è.</p>
+
+      <h2>Bibliografia</h2>
+      <ol class="nz-refs">
+        <li id="it-ref-1"><span>[1]</span><p>S. F. Boll (1979). <a href="https://doi.org/10.1109/TASSP.1979.1163209" rel="noreferrer" lang="en">Suppression of acoustic noise in speech using spectral subtraction</a>. <i lang="en">IEEE Transactions on Acoustics, Speech, and Signal Processing</i> 27(2), 113–120.</p></li>
+        <li id="it-ref-2"><span>[2]</span><p>M. Berouti, R. Schwartz, J. Makhoul (1979). <a href="https://doi.org/10.1109/ICASSP.1979.1170788" rel="noreferrer" lang="en">Enhancement of speech corrupted by acoustic noise</a>. <i lang="en">ICASSP ’79</i>, 208–211.</p></li>
+        <li id="it-ref-3"><span>[3]</span><p>D. Asonov, R. Agrawal (2004). <a href="https://doi.org/10.1109/SECPRI.2004.1301311" rel="noreferrer" lang="en">Keyboard acoustic emanations</a>. <i lang="en">IEEE Symposium on Security and Privacy</i>, 3–11.</p></li>
+        <li id="it-ref-4"><span>[4]</span><p>E. Vincent, R. Gribonval, C. Févotte (2006). <a href="https://doi.org/10.1109/TSA.2005.858005" rel="noreferrer" lang="en">Performance measurement in blind audio source separation</a>. <i lang="en">IEEE Transactions on Audio, Speech and Language Processing</i> 14(4), 1462–1469.</p></li>
+        <li id="it-ref-5"><span>[5]</span><p>A. Subramanya, M. L. Seltzer, A. Acero (2006). <a href="https://www.microsoft.com/en-us/research/wp-content/uploads/2007/05/2006-mseltzer-interspeech.pdf" rel="noreferrer" lang="en">Automatic removal of typed keystrokes from speech signals</a>. <i lang="en">Interspeech 2006</i>, 261–264.</p></li>
+        <li id="it-ref-6"><span>[6]</span><p>S. Godsill, H. Buchner, J. Skoglund (2015). <a href="https://doi.org/10.1109/ICASSP.2015.7177995" rel="noreferrer" lang="en">Detection and suppression of keyboard transient noise in audio streams with auxiliary keybed microphone</a>. <i lang="en">ICASSP 2015</i>, 379–383.</p></li>
+        <li id="it-ref-7"><span>[7]</span><p>H. Schröter, A. N. Escalante-B., T. Rosenkranz, A. Maier (2022). <a href="https://arxiv.org/abs/2110.05588" rel="noreferrer" lang="en">DeepFilterNet: a low complexity speech enhancement framework for full-band audio based on deep filtering</a>. <i lang="en">ICASSP 2022</i>.</p></li>
+        <li id="it-ref-8"><span>[8]</span><p>J. Harrison, E. Toreini, M. Mehrnezhad (2023). <a href="https://arxiv.org/abs/2308.01074" rel="noreferrer" lang="en">A practical deep learning-based acoustic side channel attack on keyboards</a>. <i lang="en">IEEE European Symposium on Security and Privacy Workshops</i>.</p></li>
+      </ol>
+
+      <hr>
+      <h2>Disponibilità di dati e codice</h2>
+      <p>Le registrazioni contengono la mia voce e non verranno pubblicate. Il codice, compresi gli script di misura, non è ancora pubblico.</p>
+
+      <h2>Come citare</h2>
+      <p class="small">rnd (2026). <i lang="en">Removing keyboard noise from a voice: why it didn't work</i>. Appunti di laboratorio, versione 1.0. https://rndgvn.github.io/research/<wbr>keystroke-noise.html</p>
+
+    <div class="cite"><button type="button" data-copy>copia</button><pre>@misc{rnd2026keynoise,
+  author       = {rnd},
+  title        = {Removing keyboard noise from a voice: why it didn't work},
+  year         = {2026},
+  month        = dec,
+  howpublished = {\url{https://rndgvn.github.io/research/keystroke-noise.html}},
+  note         = {Lab notes (negative result), version 1.0}
+}</pre></div>
+
+      <h2>Come è stato fatto</h2>
+      <p>L'idea, le prove sul mio hardware e la decisione di fermarmi sono mie. Il codice e le misure, compreso il punteggio letto male, sono stati fatti con Claude, un assistente IA di Anthropic. Anche la rianalisi del 22 dicembre, la ricerca degli studi precedenti e questo testo, dalla prima stesura alla revisione, sono lavoro di Claude.</p>
+
+      <h2>Versioni</h2>
+      <ul class="small">
+        <li>1.0, 2026-12-23: prima versione pubblica, in inglese e in italiano, tratta dagli appunti di laboratorio del 2026-12-06 e dalla rianalisi del 2026-12-22.</li>
+      </ul>
+
+    </article>
+    <a class="back" href="../research.html">← <span class="en">all research</span><span class="it" lang="it">tutte le ricerche</span></a>
+  </main>
+
+  <footer class="footer">
+    <div class="rlogo-wrap" aria-hidden="true"><svg class="rlogo" viewBox="0 -58 534 160" aria-hidden="true" focusable="false"><g transform="translate(0 -58) scale(1.333)"><path fill="currentColor" d="M34 66C32 38 48 22 72 22C94 22 106 35 107 51L83 59L46 49L49 67L77 71L71 115L36 105C40 92 35 80 34 66Z"/><path fill="currentColor" d="M87 70L106 65L102 98L85 110Z"/><path class="rl-a" d="M54 56.500L78 63V67.500L56 64.500Z M88 63L105.500 57V61L88 67Z"/><path class="rl-a" d="M88 15C66 -3 22 2 14 40C9 64 18 82 4 104C24 100 31 86 27 66C24 38 44 15 88 15Z"/></g><g transform="translate(188)"><path fill="currentColor" d="M0 100V2H76L50 28A24 24 0 0 0 26 52V100Z"/><path fill="currentColor" transform="translate(88)" d="M0 100V2H52A48 48 0 0 1 100 50V100H74V52A24 24 0 0 0 26 52V100Z"/><path fill="currentColor" fill-rule="evenodd" transform="translate(203)" d="M74 -56L100 -30V100H49A49 49 0 0 1 49 2H74ZM74 28H50A23 23 0 0 0 50 74H74Z"/><path class="rl-a" d="M318 76h24v24h-24z"/></g></svg></div>
+    <a href="https://github.com/rndgvn">github</a>
+    <a href="mailto:rnd.exee@gmail.com">gmail</a>
+    <a href="mailto:rnd.exe@proton.me">proton</a>
+    <a class="footer__extra" href="../extras.html">extras</a>
+    <span class="footer__sig"><span class="en">rnd · you learn by making mistakes · updated 2026-12-28</span><span class="it" lang="it">rnd · sbagliando si impara · aggiornato il 2026-12-28</span></span>
+  </footer>
+
+  <script src="../js/gradient.js?v=4b5cfeae" defer></script>
+  <script src="../js/fx.js?v=4b5cfeae" defer></script>
+</body>
+</html>

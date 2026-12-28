@@ -1,0 +1,311 @@
+/* extra styles for research/local-assistant.html only.
+   Every class starts with "la-", so nothing here reaches another page.
+   Nothing in this file needs horizontal scrolling at any width. */
+
+/* ---- summary box: keywords line ----------------------------------------- */
+.abstract .la-kw {
+  margin: .9rem 0 0;
+  padding-top: .7rem;
+  border-top: 1px solid var(--line);
+  font-size: .78rem;
+  line-height: 1.65;
+  color: var(--dim);
+}
+.la-kw span { margin-right: .55rem; font-size: .72rem; letter-spacing: .06em; color: var(--accent); }
+
+/* ---- reference numbers in the text, and the list they point to -------------- */
+.la-ref { border-bottom: 0; font-size: .84em; color: var(--accent); white-space: nowrap; }
+.paper .la-refs { padding-left: 2.3rem; font-size: .82rem; }
+.paper .la-refs li { margin: 0; padding: .4rem .6rem .4rem .3rem; line-height: 1.65; border-radius: 6px; scroll-margin-top: 6.5rem; }
+.la-refs li::marker { content: "[" counter(list-item) "] "; color: var(--accent); }
+.la-refs li:target { background: rgba(201, 161, 90, .12); }
+
+/* ---- the one formula ---------------------------------------------------------- */
+.paper .la-eq {
+  margin: 1.1rem 0;
+  padding: .75rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: rgba(10, 10, 10, .5);
+  font-size: .92rem;
+  line-height: 1.6;
+  text-align: center;
+  text-wrap: balance;
+}
+.la-eq span { white-space: nowrap; }
+
+/* ---- shared panel look ------------------------------------------------------ */
+.la-spec, .la-opts, .la-files, .la-tw {
+  margin: 1rem 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: rgba(10, 10, 10, .5);
+}
+
+/* ---- key / value panels (threat model, machine) ----------------------------- */
+.la-spec { font-size: .84rem; line-height: 1.6; }
+.la-spec > div {
+  display: grid;
+  grid-template-columns: 11.5rem minmax(0, 1fr);
+  gap: .15rem 1.1rem;
+  padding: .55rem .9rem;
+  border-bottom: 1px solid var(--line);
+}
+/* one shared label column, as wide as the longest label */
+@supports (grid-template-columns: subgrid) {
+  .la-spec { display: grid; grid-template-columns: max-content minmax(0, 1fr); }
+  .la-spec > div { grid-column: 1 / -1; grid-template-columns: subgrid; }
+}
+.la-spec > div:last-child { border-bottom: 0; }
+.la-spec dt { color: var(--dim); }
+.la-spec dd { margin: 0; }
+.la-spec code { font-size: 1em; }
+
+/* ---- model files: name, file and size, hash on its own line ---------------- */
+.paper .la-files { padding: 0; list-style: none; }
+.paper .la-files li { margin: 0; padding: .7rem .9rem .75rem; border-bottom: 1px solid var(--line); line-height: 1.5; }
+.paper .la-files li:last-child { border-bottom: 0; }
+.la-files p { margin: 0; line-height: 1.5; }
+.la-files .la-file__name { font: 600 .95rem/1.35 var(--display); }
+.la-file__name span { margin-left: .45rem; font: 400 .72rem/1.35 var(--mono); color: var(--dim); }
+.la-files .la-file__row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 1rem;
+  margin-top: .3rem;
+  font-size: .8rem;
+}
+.la-file__row code { font-size: 1em; }
+.la-file__row span { color: var(--dim); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.la-files .la-file__hash { margin-top: .2rem; font-size: .7rem; color: var(--dim); }
+.la-file__hash span { margin-right: .5rem; letter-spacing: .04em; }
+.la-file__hash code { font-size: 1em; color: #cfccc4; overflow-wrap: anywhere; }
+
+/* ---- launch options: one row per process, flags wrap only between options --- */
+.la-opts { font-size: .78rem; line-height: 1.6; background: rgba(10, 10, 10, .6); }
+.la-opts > div {
+  display: grid;
+  grid-template-columns: 5.4rem minmax(0, 1fr);
+  gap: .1rem 1rem;
+  padding: .55rem .9rem;
+  border-bottom: 1px solid var(--line);
+}
+.la-opts > div:last-child { border-bottom: 0; }
+.la-opts dt { color: var(--dim); }
+.la-opts dd { margin: 0; }
+.la-opts code { font-size: 1em; color: var(--fg); }
+.la-opts code span { white-space: nowrap; }
+.la-opts small { display: block; margin-top: .1rem; font-size: .72rem; color: var(--dim); }
+.paper .la-legend { margin: -.35rem 0 1.1rem; font-size: .74rem; line-height: 1.75; color: var(--dim); }
+.la-legend code { color: var(--fg); white-space: nowrap; }
+
+/* ---- figures: common frame, caption, colour key ------------------------------ */
+.la-fig {
+  margin: 1.4rem 0 1.6rem;
+  padding: 1.1rem 1.1rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: rgba(10, 10, 10, .55);
+}
+.la-fig figcaption { margin-top: 1rem; font-size: .76rem; line-height: 1.65; color: var(--dim); }
+.paper .la-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25rem 1.3rem;
+  margin: .9rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: .74rem;
+  color: var(--dim);
+}
+.paper .la-key li { display: flex; align-items: center; gap: .5rem; margin: 0; line-height: 1.5; }
+.la-key svg, .la-key i { flex: none; width: 11px; height: 11px; }
+.la-key i { border-radius: 2px; }
+
+/* ---- figure 1: the vote, drawn with boxes and CSS arrows --------------------- */
+.la-flow {
+  --la-gap: 2.1rem;                    /* room for an arrow between two steps */
+  --la-vgap: 1.6rem;                   /* the same, when the flow runs downwards */
+  --la-br: .75rem;                     /* depth of the bracket that joins or splits a pair */
+  --la-pg: .5rem;                      /* space between the two boxes of a pair */
+  --la-ink: rgba(242, 240, 234, .34);  /* arrow and bracket lines */
+}
+.paper .la-steps {
+  display: flex;
+  align-items: center;
+  gap: 0 var(--la-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.paper .la-step { position: relative; flex: 1 1 0; min-width: 0; margin: 0; line-height: 1.35; }
+.la-step--pair { display: grid; grid-auto-rows: 1fr; gap: var(--la-pg); }
+.la-node {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  padding: .5rem .5rem;
+  border: 1px solid rgba(242, 240, 234, .18);
+  border-radius: 6px;
+  background: rgba(10, 10, 10, .82);
+  font-size: .76rem;
+  text-align: center;
+}
+.la-node small { margin-top: .1rem; font-size: .68rem; line-height: 1.4; color: var(--dim); }
+.la-node--key {
+  border-color: rgba(201, 161, 90, .6);
+  color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(201, 161, 90, .07);
+}
+
+/* arrows: a hairline and an amber head, drawn in the gap before a step */
+.la-step + .la-step::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: calc(100% + var(--la-in, 0px));
+  width: calc(var(--la-gap) - var(--la-in, 0px) - var(--la-out, 0px));
+  height: 8px;
+  margin-top: -4px;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 8'%3E%3Cpath d='M0 0l7 4-7 4z' fill='%23c9a15a'/%3E%3C/svg%3E") right center / 7px 8px no-repeat,
+    linear-gradient(var(--la-ink), var(--la-ink)) left center / calc(100% - 6px) 1px no-repeat;
+}
+.la-step--in { --la-in: var(--la-br); }
+.la-step--out + .la-step { --la-out: var(--la-br); }
+
+/* brackets: "in" splits towards the two boxes of a pair, "out" joins them again */
+.la-br {
+  position: absolute;
+  top: calc(25% - var(--la-pg) / 4);
+  bottom: calc(25% - var(--la-pg) / 4);
+  width: var(--la-br);
+  border: 1px solid var(--la-ink);
+}
+.la-br--in { right: 100%; border-right: 0; border-radius: 6px 0 0 6px; }
+.la-br--out { left: 100%; border-left: 0; border-radius: 0 6px 6px 0; }
+
+/* ---- figure 2: one square per note, three runs -------------------------------- */
+.la-votes__run + .la-votes__run { margin-top: 1rem; }
+.la-votes .la-votes__name {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 1rem;
+  margin: 0 0 .45rem;
+  font-size: .78rem;
+  line-height: 1.5;
+}
+.la-votes__name span { color: var(--dim); }
+.la-v { display: block; width: 100%; height: auto; }
+.la-v--ok { fill: #6f6c65; }
+.la-v--ask { fill: rgba(163, 161, 155, .07); stroke: var(--dim); stroke-width: 1.2; }
+.la-v--bad rect { fill: var(--accent); }
+.la-v--bad path { fill: none; stroke: #0a0a0a; stroke-width: 1.3; stroke-linecap: round; }
+
+/* ---- figure 3: where the time of a token goes ----------------------------------- */
+.la-time .la-time__name {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0 0 .4rem;
+  font-size: .78rem;
+  line-height: 1.5;
+}
+.la-time__name span { color: var(--dim); }
+.la-bar { display: flex; gap: 2px; height: 24px; margin-bottom: 1rem; }
+.la-seg { display: flex; align-items: center; min-width: 0; padding-left: .45rem; font-size: .74rem; font-variant-numeric: tabular-nums; }
+.la-seg:last-child { border-radius: 0 4px 4px 0; }
+.la-c1 { background: #c9a15a; color: #0a0a0a; }
+.la-c2 { background: #f0dcb0; color: #0a0a0a; }
+.la-c3 { background: #67645d; color: #f2f0ea; }
+.la-seg.la-c2 { padding: 0; }
+
+/* ---- numbered tables ----------------------------------------------------- */
+.la-tab { margin: 1.3rem 0 1.5rem; }
+.la-tab figcaption { margin-bottom: .5rem; font-size: .76rem; line-height: 1.65; color: var(--dim); }
+.la-tab figcaption b, .la-fig figcaption b { font-weight: 500; color: var(--fg); }
+.la-tab figcaption i { font-style: normal; color: var(--fg); }
+.la-tab .la-tw { margin: 0; }
+.paper .la-t th { white-space: normal; vertical-align: bottom; line-height: 1.35; }
+.paper .la-t td:first-child { min-width: 0; }
+.la-t th:first-child:not([colspan]) { width: 34%; }
+.la-t--lead2 th:first-child:not([colspan]) { width: auto; }
+.la-t--two th:first-child:not([colspan]) { width: 46%; }
+.paper .la-t td.num,
+.paper .la-t--lead2 td:first-child { white-space: nowrap; overflow-wrap: normal; }
+.paper .la-t .la-group th {
+  padding: .8rem .75rem .35rem;
+  font: 600 .8rem/1.3 var(--display);
+  color: var(--fg);
+}
+.paper .la-t .la-sum td { border-top: 1px solid rgba(242, 240, 234, .28); }
+.paper .la-t .la-hot { color: var(--accent); font-weight: 500; }
+
+/* ---- phones: the vote runs downwards, tables turn into small cards ------------- */
+@media (max-width: 640px) {
+  .la-spec > div, .la-opts > div { grid-template-columns: minmax(0, 1fr); gap: .05rem; }
+  .la-spec dt, .la-opts dt { font-size: .74rem; }
+
+  .la-fig { padding: 1rem .8rem .9rem; }
+  .paper .la-steps { flex-direction: column; align-items: stretch; gap: var(--la-vgap) 0; }
+  .paper .la-step { flex: none; }
+  .la-step--pair { grid-auto-rows: auto; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .la-step + .la-step::before {
+    top: auto;
+    bottom: calc(100% + var(--la-in, 0px));
+    right: auto;
+    left: 50%;
+    width: 8px;
+    height: calc(var(--la-vgap) - var(--la-in, 0px) - var(--la-out, 0px));
+    margin: 0 0 0 -4px;
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 7'%3E%3Cpath d='M0 0h8l-4 7z' fill='%23c9a15a'/%3E%3C/svg%3E") center bottom / 8px 7px no-repeat,
+      linear-gradient(var(--la-ink), var(--la-ink)) center top / 1px calc(100% - 6px) no-repeat;
+  }
+  .la-br {
+    top: auto;
+    bottom: auto;
+    left: calc(25% - var(--la-pg) / 4);
+    right: calc(25% - var(--la-pg) / 4);
+    width: auto;
+    height: var(--la-br);
+    border: 1px solid var(--la-ink);
+  }
+  .la-br--in { bottom: 100%; border-bottom: 0; border-radius: 6px 6px 0 0; }
+  .la-br--out { top: 100%; border-top: 0; border-radius: 0 0 6px 6px; }
+
+  /* tables: the header row hides, each row becomes a card of "label value unit" items */
+  .paper .la-t, .paper .la-t tbody { display: block; width: 100%; }
+  .paper .la-t thead { display: none; }
+  .paper .la-t tr {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: .1rem 1.1rem;
+    padding: .6rem .8rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .paper .la-t tbody tr:last-child { border-bottom: 0; }
+  .paper .la-t td, .paper .la-t th { display: block; padding: 0; border: 0; text-align: left; }
+  .paper .la-t td.num { text-align: left; }
+  .paper .la-t td[data-label]::before { content: attr(data-label) "\00a0"; color: var(--dim); font-weight: 400; }
+  .paper .la-t td[data-unit]::after { content: "\00a0" attr(data-unit); color: var(--dim); }
+  .paper .la-t td:first-child { flex: 1 0 100%; color: var(--fg); font-weight: 500; }
+  .paper .la-t .la-group { padding-top: .8rem; padding-bottom: 0; border-bottom: 0; }
+  .paper .la-t .la-group th { flex: 1 0 100%; padding: 0; }
+  .paper .la-t .la-sum { border-top: 1px solid rgba(242, 240, 234, .28); }
+  .paper .la-t .la-sum td { border-top: 0; }
+
+  /* speed table: model and prompt length share the first line */
+  .paper .la-t--lead2 tr::before { content: ""; order: 1; flex: 1 0 100%; height: 0; }
+  .paper .la-t--lead2 td { order: 2; }
+  .paper .la-t--lead2 td:nth-child(-n+2) { order: 0; }
+  .paper .la-t--lead2 td:first-child { flex: 0 1 auto; }
+}
+
+/* ---- small things ------------------------------------------------------------- */
+.la-nb { white-space: nowrap; }

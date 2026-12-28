@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en" data-title-it="rnd · portfolio">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>rnd · portfolio</title>
+  <meta name="description" content="rnd, IT and telecommunications student in Italy and AI enthusiast: projects, research and what I'm learning.">
+  <meta name="author" content="rnd">
+  <meta name="theme-color" content="#0a0a0a">
+  <link rel="canonical" href="https://rndgvn.github.io/">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="rnd">
+  <meta property="og:title" content="rnd · portfolio">
+  <meta property="og:description" content="rnd, IT and telecommunications student in Italy and AI enthusiast: projects, research and what I'm learning.">
+  <meta property="og:url" content="https://rndgvn.github.io/">
+  <meta property="og:image" content="https://rndgvn.github.io/assets/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="fonts/ibm-plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/space-grotesk-500-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/fonts.css?v=4b5cfeae">
+  <link rel="stylesheet" href="style.css?v=4b5cfeae">
+  <link rel="stylesheet" href="css/redact.css?v=4b5cfeae">
+  <link rel="stylesheet" href="css/paper-local.css?v=4b5cfeae">
+  <link rel="stylesheet" href="css/paper-noise.css?v=4b5cfeae">
+  <link rel="stylesheet" href="css/logo.css?v=4b5cfeae">
+  <script>(function(d){d.classList.add("js");try{if(localStorage.getItem("lang")==="it"){d.classList.add("lang-it");d.lang="it"}}catch(e){}})(document.documentElement)</script>
+</head>
+<body>
+
+  <canvas id="bg" aria-hidden="true"></canvas>
+
+  <nav class="nav" aria-label="main">
+    <a class="nav__mark" href="index.html" aria-label="rnd, home"><svg class="nav-logo" viewBox="0 -58 534 160" aria-hidden="true" focusable="false"><g transform="translate(0 -58) scale(1.333)"><path fill="currentColor" d="M34 66C32 38 48 22 72 22C94 22 106 35 107 51L83 59L46 49L49 67L77 71L71 115L36 105C40 92 35 80 34 66Z"/><path fill="currentColor" d="M87 70L106 65L102 98L85 110Z"/><path class="rl-a" d="M54 56.500L78 63V67.500L56 64.500Z M88 63L105.500 57V61L88 67Z"/><path class="rl-a" d="M88 15C66 -3 22 2 14 40C9 64 18 82 4 104C24 100 31 86 27 66C24 38 44 15 88 15Z"/></g><g transform="translate(188)"><path fill="currentColor" d="M0 100V2H76L50 28A24 24 0 0 0 26 52V100Z"/><path fill="currentColor" transform="translate(88)" d="M0 100V2H52A48 48 0 0 1 100 50V100H74V52A24 24 0 0 0 26 52V100Z"/><path fill="currentColor" fill-rule="evenodd" transform="translate(203)" d="M74 -56L100 -30V100H49A49 49 0 0 1 49 2H74ZM74 28H50A23 23 0 0 0 50 74H74Z"/><path class="rl-a" d="M318 76h24v24h-24z"/></g></svg></a>
+    <a data-scramble href="index.html" aria-current="page">home</a>
+    <a data-scramble href="projects.html"><span class="en">projects</span><span class="it" lang="it">progetti</span></a>
+    <a data-scramble href="research.html"><span class="en">research</span><span class="it" lang="it">ricerche</span></a>
+    <a data-scramble href="timeline.html"><span class="en">timeline</span><span class="it" lang="it">percorso</span></a>
+    <a class="desk-only" data-scramble href="arena.html">arena</a>
+    <span class="lang-switch" role="group" aria-label="language / lingua">
+      <button type="button" data-lang="en" aria-pressed="true" title="English" aria-label="English"><svg viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><clipPath id="uk-x"><path d="M30,15h30v15zv15h-30zh-30v-15zv-15h30z"/></clipPath><path d="M0,0v30h60v-30z" fill="#012169"/><path d="M0,0L60,30M60,0L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0L60,30M60,0L0,30" clip-path="url(#uk-x)" stroke="#C8102E" stroke-width="4"/><path d="M30,0v30M0,15h60" stroke="#fff" stroke-width="10"/><path d="M30,0v30M0,15h60" stroke="#C8102E" stroke-width="6"/></svg></button>
+      <button type="button" data-lang="it" aria-pressed="false" title="Italiano" aria-label="Italiano"><svg viewBox="0 0 3 2" preserveAspectRatio="none" aria-hidden="true"><path fill="#009246" d="M0 0h1v2H0z"/><path fill="#fff" d="M1 0h1v2H1z"/><path fill="#ce2b37" d="M2 0h1v2H2z"/></svg></button>
+    </span>
+  </nav>
+
+  <main>
+    <div class="hero-block hero-block--knight">
+      <div class="hero-text">
+      <h1 class="hero" aria-label="rnd"><span class="hero__l" aria-hidden="true">r</span><span class="hero__l" aria-hidden="true">n</span><span class="hero__l" aria-hidden="true">d</span></h1>
+      <p class="tagline entrance en">I study IT and telecommunications in Italy. <em>I'm an AI enthusiast</em>: I use it every day, and I want to understand how it really works.</p>
+      <p class="tagline entrance it" lang="it">Studio informatica e telecomunicazioni in Italia. <em>Mi appassiona l'intelligenza artificiale</em>: la uso ogni giorno e voglio capire come funziona davvero.</p>
+      <p class="status entrance entrance--late"><span class="status__dot" aria-hidden="true"></span><span class="en"><span>now: <b>building <span class="codename">KeySynth<span class="vh"> (working title)</span></span></b></span><span aria-hidden="true">·</span><span>not public yet</span></span><span class="it" lang="it"><span>ora: <b>lavoro a <span class="codename">KeySynth<span class="vh"> (titolo provvisorio)</span></span></b></span><span aria-hidden="true">·</span><span>non ancora pubblico</span></span></p>
+      <p class="scroll-hint entrance entrance--late" aria-hidden="true"><span class="en">scroll</span><span class="it" lang="it">scorri</span></p>
+      </div>
+      <div class="knight entrance">
+        <div class="knight__stage"><img src="assets/knight.png" width="480" height="640" alt="A knight in dark armour, both hands on a sword planted in the ground"></div>
+        <p class="knight__hint"><span class="en">drag to turn him</span><span class="it" lang="it">trascina per girarlo</span></p>
+        <p class="knight__arena desk-only"><a href="arena.html"><span class="en">take him to the arena</span><span class="it" lang="it">portalo nell'arena</span> →</a></p>
+      </div>
+    </div>
+
+    <h2 id="ai" data-scramble data-reveal><span class="en">me and AI</span><span class="it" lang="it">io e l'IA</span></h2>
+    <div class="ai" data-reveal>
+      <div class="ai__text">
+        <p class="en">I use artificial intelligence every day: to code, to study, to keep my notes and my PC in order, to make images, video and audio. I mostly work with Claude; depending on the job I also use Gemini, Perplexity, Grok and others.</p>
+    <p class="it" lang="it">Uso l'intelligenza artificiale tutti i giorni: per programmare, studiare, tenere in ordine appunti e PC, creare immagini, video e audio. Lavoro soprattutto con Claude; a seconda di quello che devo fare uso anche Gemini, Perplexity, Grok e altre.</p>
+        <p class="en">I also want to know what happens inside: how it picks its words, why it can be wrong and still sound so sure, how much of it can run on a home PC, where the data goes. That's why I installed two models on my own computer and put them to the test. I'm already fairly good at using AI, and I'm getting better with time.</p>
+    <p class="it" lang="it">Voglio anche sapere cosa succede dentro: come sceglie le parole, perché può sbagliare e sembrare così sicura, quanta ne può girare su un PC di casa, dove finiscono i dati. Per questo ho installato due modelli sul mio computer e li ho messi alla prova. L'IA la so già usare abbastanza bene, e con il tempo miglioro.</p>
+        <p class="en">With AI it's easy to make ugly things that all look the same, and people notice straight away when nobody made an effort. I'd rather take my time and do things properly. This site was made like that too: with the help of AI, and a lot of corrections.</p>
+    <p class="it" lang="it">Con l'IA è facile fare cose brutte e tutte uguali, e la gente si accorge subito quando nessuno si è impegnato. Io preferisco metterci il tempo che serve e fare le cose per bene. Anche questo sito è nato così: con l'aiuto dell'IA e tante correzioni.</p>
+        <p class="en ai__more"><a href="research/local-assistant.html">How I tested two AI models on my PC →</a></p>
+    <p class="it ai__more" lang="it"><a href="research/local-assistant.html">Come ho messo alla prova due modelli sul mio PC →</a></p>
+      </div>
+      <div class="tm" data-tiny-model data-src="js/tiny-corpus.js?v=5d7af8e1" hidden></div>
+    </div>
+
+    <h2 data-scramble data-reveal><span class="en">what I'm working on</span><span class="it" lang="it">a cosa sto lavorando</span></h2>
+    <div class="work" data-reveal>
+      <a class="card spot" href="projects.html#instrument">
+        <span class="card__kind"><span class="en">project · not public yet</span><span class="it" lang="it">progetto · non ancora pubblico</span></span>
+        <span class="card__title"><span class="codename">KeySynth<span class="vh"> <span class="en">(working title)</span><span class="it" lang="it">(titolo provvisorio)</span></span></span></span>
+        <p class="en card__text">A desktop app that gives an ordinary keyboard the sound of a high-end one, in any program. The hard part is the delay: the sound has to arrive within a few hundredths of a second, or you notice the trick.</p>
+    <p class="it card__text" lang="it">Un'app per computer che dà a una tastiera normale il suono di una di alta qualità, in qualsiasi programma. La parte difficile è il ritardo: il suono deve arrivare in pochi centesimi di secondo, altrimenti ci si accorge del trucco.</p>
+        <span class="card__foot"><span class="tag tag--live"><span class="en">in progress</span><span class="it" lang="it">in corso</span></span><span><span class="en">since 2026-11-27</span><span class="it" lang="it">dal 2026-11-27</span></span></span>
+      </a>
+      <a class="card spot" href="research/local-assistant.html">
+        <span class="card__kind"><span class="en">project + research</span><span class="it" lang="it">progetto + ricerca</span></span>
+        <span class="card__title"><span class="en">Local notes assistant</span><span class="it" lang="it">Assistente locale per le note</span></span>
+        <p class="en card__text">It helps me keep my notes in order, without internet. For every new note two AI models, Gemma 4 and Qwen 3.8, each pick a folder without seeing the other's answer. If they agree I just confirm, otherwise I decide. In my tests they agreed 214 times and were wrong once.</p>
+    <p class="it card__text" lang="it">Mi aiuta a tenere in ordine gli appunti, senza internet. Per ogni nota nuova due modelli di IA, Gemma 4 e Qwen 3.8, scelgono una cartella, ognuno senza vedere la risposta dell'altro. Se sono d'accordo mi basta confermare, altrimenti decido io. Nelle prove si sono trovati d'accordo 214 volte, con un solo errore.</p>
+        <span class="card__foot"><span class="tag tag--live"><span class="en">working, under test</span><span class="it" lang="it">funziona, in prova</span></span><span><span class="en">research of 2026-12-23</span><span class="it" lang="it">ricerca del 2026-12-23</span></span></span>
+      </a>
+    </div>
+    <p class="post-meta"><a href="projects.html"><span class="en">all projects</span><span class="it" lang="it">tutti i progetti</span> →</a></p>
+
+    <h2 data-scramble data-reveal><span class="en">skills</span><span class="it" lang="it">competenze</span></h2>
+    <ol class="skills" aria-label="skills, strongest first" data-reveal>
+      <li class="spot">java</li>
+      <li class="spot"><span class="en">computer networks</span><span class="it" lang="it">reti</span></li>
+      <li class="spot">python</li>
+      <li class="spot">ci/cd</li>
+      <li class="spot">html</li>
+      <li class="spot">css</li>
+      <li class="spot">linux</li>
+      <li class="spot">javascript</li>
+      <li class="spot">c</li>
+    </ol>
+    <p class="en post-meta skills-note">In order, from the one I know best to the one I'm still learning.</p>
+    <p class="it post-meta skills-note" lang="it">In ordine, da quella che conosco meglio a quella che sto ancora imparando.</p>
+
+    <h2 data-scramble data-reveal><span class="en">contact</span><span class="it" lang="it">contatti</span></h2>
+    <div class="contact" data-reveal>
+      <div class="mails">
+        <a class="mail-big spot" href="mailto:rnd.exee@gmail.com">rnd.exee@gmail.com <span aria-hidden="true">↗</span></a>
+        <a class="mail-big spot" href="mailto:rnd.exe@proton.me">rnd.exe@proton.me <span aria-hidden="true">↗</span></a>
+      </div>
+      <p class="en contact__more">The code I publish is on <a href="https://github.com/rndgvn">github</a>.</p>
+    <p class="it contact__more" lang="it">Il codice che pubblico è su <a href="https://github.com/rndgvn">github</a>.</p>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="rlogo-wrap" aria-hidden="true"><svg class="rlogo" viewBox="0 -58 534 160" aria-hidden="true" focusable="false"><g transform="translate(0 -58) scale(1.333)"><path fill="currentColor" d="M34 66C32 38 48 22 72 22C94 22 106 35 107 51L83 59L46 49L49 67L77 71L71 115L36 105C40 92 35 80 34 66Z"/><path fill="currentColor" d="M87 70L106 65L102 98L85 110Z"/><path class="rl-a" d="M54 56.500L78 63V67.500L56 64.500Z M88 63L105.500 57V61L88 67Z"/><path class="rl-a" d="M88 15C66 -3 22 2 14 40C9 64 18 82 4 104C24 100 31 86 27 66C24 38 44 15 88 15Z"/></g><g transform="translate(188)"><path fill="currentColor" d="M0 100V2H76L50 28A24 24 0 0 0 26 52V100Z"/><path fill="currentColor" transform="translate(88)" d="M0 100V2H52A48 48 0 0 1 100 50V100H74V52A24 24 0 0 0 26 52V100Z"/><path fill="currentColor" fill-rule="evenodd" transform="translate(203)" d="M74 -56L100 -30V100H49A49 49 0 0 1 49 2H74ZM74 28H50A23 23 0 0 0 50 74H74Z"/><path class="rl-a" d="M318 76h24v24h-24z"/></g></svg></div>
+    <a href="https://github.com/rndgvn">github</a>
+    <a href="mailto:rnd.exee@gmail.com">gmail</a>
+    <a href="mailto:rnd.exe@proton.me">proton</a>
+    <a class="footer__extra" href="extras.html">extras</a>
+    <span class="footer__sig"><span class="en">rnd · you learn by making mistakes · updated 2026-12-28</span><span class="it" lang="it">rnd · sbagliando si impara · aggiornato il 2026-12-28</span></span>
+  </footer>
+
+  <script src="js/gradient.js?v=4b5cfeae" defer></script>
+  <script src="js/knight.js?v=4b5cfeae" defer></script>
+  <script src="js/tiny-model.js?v=4b5cfeae" defer></script>
+  <script src="js/fx.js?v=4b5cfeae" defer></script>
+</body>
+</html>

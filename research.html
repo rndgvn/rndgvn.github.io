@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en" data-title-it="rnd · ricerche">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>rnd · research</title>
+  <meta name="description" content="Things rnd built and then measured, failures included: how it was done, the numbers and how far to trust them.">
+  <meta name="author" content="rnd">
+  <meta name="theme-color" content="#0a0a0a">
+  <link rel="canonical" href="https://rndgvn.github.io/research.html">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="rnd">
+  <meta property="og:title" content="rnd · research">
+  <meta property="og:description" content="Things rnd built and then measured, failures included: how it was done, the numbers and how far to trust them.">
+  <meta property="og:url" content="https://rndgvn.github.io/research.html">
+  <meta property="og:image" content="https://rndgvn.github.io/assets/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="fonts/ibm-plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/space-grotesk-500-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/fonts.css?v=4b5cfeae">
+  <link rel="stylesheet" href="style.css?v=4b5cfeae">
+  <link rel="stylesheet" href="css/redact.css?v=4b5cfeae">
+  <link rel="stylesheet" href="css/paper-local.css?v=4b5cfeae">
+  <link rel="stylesheet" href="css/paper-noise.css?v=4b5cfeae">
+  <link rel="stylesheet" href="css/logo.css?v=4b5cfeae">
+  <script>(function(d){d.classList.add("js");try{if(localStorage.getItem("lang")==="it"){d.classList.add("lang-it");d.lang="it"}}catch(e){}})(document.documentElement)</script>
+</head>
+<body>
+
+  <canvas id="bg" aria-hidden="true"></canvas>
+
+  <nav class="nav" aria-label="main">
+    <a class="nav__mark" href="index.html" aria-label="rnd, home"><svg class="nav-logo" viewBox="0 -58 534 160" aria-hidden="true" focusable="false"><g transform="translate(0 -58) scale(1.333)"><path fill="currentColor" d="M34 66C32 38 48 22 72 22C94 22 106 35 107 51L83 59L46 49L49 67L77 71L71 115L36 105C40 92 35 80 34 66Z"/><path fill="currentColor" d="M87 70L106 65L102 98L85 110Z"/><path class="rl-a" d="M54 56.500L78 63V67.500L56 64.500Z M88 63L105.500 57V61L88 67Z"/><path class="rl-a" d="M88 15C66 -3 22 2 14 40C9 64 18 82 4 104C24 100 31 86 27 66C24 38 44 15 88 15Z"/></g><g transform="translate(188)"><path fill="currentColor" d="M0 100V2H76L50 28A24 24 0 0 0 26 52V100Z"/><path fill="currentColor" transform="translate(88)" d="M0 100V2H52A48 48 0 0 1 100 50V100H74V52A24 24 0 0 0 26 52V100Z"/><path fill="currentColor" fill-rule="evenodd" transform="translate(203)" d="M74 -56L100 -30V100H49A49 49 0 0 1 49 2H74ZM74 28H50A23 23 0 0 0 50 74H74Z"/><path class="rl-a" d="M318 76h24v24h-24z"/></g></svg></a>
+    <a data-scramble href="index.html">home</a>
+    <a data-scramble href="projects.html"><span class="en">projects</span><span class="it" lang="it">progetti</span></a>
+    <a data-scramble href="research.html" aria-current="page"><span class="en">research</span><span class="it" lang="it">ricerche</span></a>
+    <a data-scramble href="timeline.html"><span class="en">timeline</span><span class="it" lang="it">percorso</span></a>
+    <a class="desk-only" data-scramble href="arena.html">arena</a>
+    <span class="lang-switch" role="group" aria-label="language / lingua">
+      <button type="button" data-lang="en" aria-pressed="true" title="English" aria-label="English"><svg viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><clipPath id="uk-x"><path d="M30,15h30v15zv15h-30zh-30v-15zv-15h30z"/></clipPath><path d="M0,0v30h60v-30z" fill="#012169"/><path d="M0,0L60,30M60,0L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0L60,30M60,0L0,30" clip-path="url(#uk-x)" stroke="#C8102E" stroke-width="4"/><path d="M30,0v30M0,15h60" stroke="#fff" stroke-width="10"/><path d="M30,0v30M0,15h60" stroke="#C8102E" stroke-width="6"/></svg></button>
+      <button type="button" data-lang="it" aria-pressed="false" title="Italiano" aria-label="Italiano"><svg viewBox="0 0 3 2" preserveAspectRatio="none" aria-hidden="true"><path fill="#009246" d="M0 0h1v2H0z"/><path fill="#fff" d="M1 0h1v2H1z"/><path fill="#ce2b37" d="M2 0h1v2H2z"/></svg></button>
+    </span>
+  </nav>
+
+  <main>
+    <h1 data-reveal><span class="en">research</span><span class="it" lang="it">ricerche</span></h1>
+    <p class="en post-meta lede">Things I built and then measured, even when the result wasn't the one I hoped for. Each text explains how I did it, which numbers I got and how far you can trust them.</p>
+    <p class="it post-meta lede" lang="it">Cose che ho costruito e poi misurato, anche quando il risultato non era quello che speravo. Ogni testo spiega come ho fatto, quali numeri ho ottenuto e quanto ci si può fidare.</p>
+
+    <ol class="papers" reversed>
+      <li data-reveal>
+        <p class="post-meta">2026-12-23 · <span class="en">experiment that didn't work</span><span class="it" lang="it">esperimento non riuscito</span> · <span class="en">about 18 min</span><span class="it" lang="it">circa 18 min</span></p>
+        <h2><a href="research/keystroke-noise.html"><span class="en">Removing keyboard noise from a voice: why it didn't work</span><span class="it" lang="it">Togliere il rumore dei tasti dalla voce: perché non ha funzionato</span></a></h2>
+        <p class="en">My filter knew about every key press almost two tenths of a second before the noise arrived, and still couldn't remove it from my voice. Here I explain why, and how the number I used to judge it was measuring the wrong thing.</p>
+    <p class="it" lang="it">Il mio filtro sapeva di ogni tasto quasi due decimi di secondo prima che arrivasse il rumore, eppure non è riuscito a toglierlo dalla mia voce. Qui spiego perché, e come mai il numero con cui lo giudicavo misurava la cosa sbagliata.</p>
+      </li>
+      <li data-reveal>
+        <p class="post-meta">2026-12-23 · <span class="en">case study</span><span class="it" lang="it">caso di studio</span> · <span class="en">about 20 min</span><span class="it" lang="it">circa 20 min</span></p>
+        <h2><a href="research/local-assistant.html"><span class="en">When two AI models agree, are they right?</span><span class="it" lang="it">Quando due IA sono d'accordo, hanno ragione?</span></a></h2>
+        <p class="en">Two AI models sort my notes on my PC, without internet, and an answer counts only when they agree. Out of 214 agreements one was wrong. The real risk may be higher than that: I explain why, where their speed comes from, and what a note written to trick them can do.</p>
+    <p class="it" lang="it">Due modelli di IA ordinano i miei appunti sul mio PC, senza internet, e la risposta vale solo quando sono d'accordo. Su 214 accordi uno era sbagliato. Il rischio vero può essere più alto: spiego perché, da dove viene la loro velocità e che cosa può fare una nota scritta per ingannarli.</p>
+      </li>
+    </ol>
+    <p class="en post-meta">You can reuse the texts as long as you name the source (CC BY 4.0 licence). When the code is public, the link is in the text.</p>
+    <p class="it post-meta" lang="it">I testi si possono riusare citando la fonte (licenza CC BY 4.0). Quando il codice è pubblico, il collegamento è nel testo.</p>
+  </main>
+
+  <footer class="footer">
+    <div class="rlogo-wrap" aria-hidden="true"><svg class="rlogo" viewBox="0 -58 534 160" aria-hidden="true" focusable="false"><g transform="translate(0 -58) scale(1.333)"><path fill="currentColor" d="M34 66C32 38 48 22 72 22C94 22 106 35 107 51L83 59L46 49L49 67L77 71L71 115L36 105C40 92 35 80 34 66Z"/><path fill="currentColor" d="M87 70L106 65L102 98L85 110Z"/><path class="rl-a" d="M54 56.500L78 63V67.500L56 64.500Z M88 63L105.500 57V61L88 67Z"/><path class="rl-a" d="M88 15C66 -3 22 2 14 40C9 64 18 82 4 104C24 100 31 86 27 66C24 38 44 15 88 15Z"/></g><g transform="translate(188)"><path fill="currentColor" d="M0 100V2H76L50 28A24 24 0 0 0 26 52V100Z"/><path fill="currentColor" transform="translate(88)" d="M0 100V2H52A48 48 0 0 1 100 50V100H74V52A24 24 0 0 0 26 52V100Z"/><path fill="currentColor" fill-rule="evenodd" transform="translate(203)" d="M74 -56L100 -30V100H49A49 49 0 0 1 49 2H74ZM74 28H50A23 23 0 0 0 50 74H74Z"/><path class="rl-a" d="M318 76h24v24h-24z"/></g></svg></div>
+    <a href="https://github.com/rndgvn">github</a>
+    <a href="mailto:rnd.exee@gmail.com">gmail</a>
+    <a href="mailto:rnd.exe@proton.me">proton</a>
+    <a class="footer__extra" href="extras.html">extras</a>
+    <span class="footer__sig"><span class="en">rnd · you learn by making mistakes · updated 2026-12-28</span><span class="it" lang="it">rnd · sbagliando si impara · aggiornato il 2026-12-28</span></span>
+  </footer>
+
+  <script src="js/gradient.js?v=4b5cfeae" defer></script>
+  <script src="js/fx.js?v=4b5cfeae" defer></script>
+</body>
+</html>

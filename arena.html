@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en" data-title-it="rnd · arena">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>rnd · arena</title>
+  <meta name="description" content="A small game: a knight against five foes, drawn only with letters and symbols. Trophies and statistics included.">
+  <meta name="author" content="rnd">
+  <meta name="theme-color" content="#0a0a0a">
+  <link rel="canonical" href="https://rndgvn.github.io/arena.html">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="rnd">
+  <meta property="og:title" content="rnd · arena">
+  <meta property="og:description" content="A small game: a knight against five foes, drawn only with letters and symbols. Trophies and statistics included.">
+  <meta property="og:url" content="https://rndgvn.github.io/arena.html">
+  <meta property="og:image" content="https://rndgvn.github.io/assets/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="fonts/ibm-plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/space-grotesk-500-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/fonts.css?v=4b5cfeae">
+  <link rel="stylesheet" href="style.css?v=4b5cfeae">
+  <link rel="stylesheet" href="css/redact.css?v=4b5cfeae">
+  <link rel="stylesheet" href="css/paper-local.css?v=4b5cfeae">
+  <link rel="stylesheet" href="css/paper-noise.css?v=4b5cfeae">
+  <link rel="stylesheet" href="css/logo.css?v=4b5cfeae">
+  <link rel="stylesheet" href="css/duel.css?v=4b5cfeae">
+  <link rel="stylesheet" href="css/arena.css?v=4b5cfeae">
+  <script>(function(d){d.classList.add("js");try{if(localStorage.getItem("lang")==="it"){d.classList.add("lang-it");d.lang="it"}}catch(e){}})(document.documentElement)</script>
+</head>
+<body>
+
+  <canvas id="bg" aria-hidden="true"></canvas>
+
+  <nav class="nav" aria-label="main">
+    <a class="nav__mark" href="index.html" aria-label="rnd, home"><svg class="nav-logo" viewBox="0 -58 534 160" aria-hidden="true" focusable="false"><g transform="translate(0 -58) scale(1.333)"><path fill="currentColor" d="M34 66C32 38 48 22 72 22C94 22 106 35 107 51L83 59L46 49L49 67L77 71L71 115L36 105C40 92 35 80 34 66Z"/><path fill="currentColor" d="M87 70L106 65L102 98L85 110Z"/><path class="rl-a" d="M54 56.500L78 63V67.500L56 64.500Z M88 63L105.500 57V61L88 67Z"/><path class="rl-a" d="M88 15C66 -3 22 2 14 40C9 64 18 82 4 104C24 100 31 86 27 66C24 38 44 15 88 15Z"/></g><g transform="translate(188)"><path fill="currentColor" d="M0 100V2H76L50 28A24 24 0 0 0 26 52V100Z"/><path fill="currentColor" transform="translate(88)" d="M0 100V2H52A48 48 0 0 1 100 50V100H74V52A24 24 0 0 0 26 52V100Z"/><path fill="currentColor" fill-rule="evenodd" transform="translate(203)" d="M74 -56L100 -30V100H49A49 49 0 0 1 49 2H74ZM74 28H50A23 23 0 0 0 50 74H74Z"/><path class="rl-a" d="M318 76h24v24h-24z"/></g></svg></a>
+    <a data-scramble href="index.html">home</a>
+    <a data-scramble href="projects.html"><span class="en">projects</span><span class="it" lang="it">progetti</span></a>
+    <a data-scramble href="research.html"><span class="en">research</span><span class="it" lang="it">ricerche</span></a>
+    <a data-scramble href="timeline.html"><span class="en">timeline</span><span class="it" lang="it">percorso</span></a>
+    <a class="desk-only" data-scramble href="arena.html" aria-current="page">arena</a>
+    <span class="lang-switch" role="group" aria-label="language / lingua">
+      <button type="button" data-lang="en" aria-pressed="true" title="English" aria-label="English"><svg viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><clipPath id="uk-x"><path d="M30,15h30v15zv15h-30zh-30v-15zv-15h30z"/></clipPath><path d="M0,0v30h60v-30z" fill="#012169"/><path d="M0,0L60,30M60,0L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0L60,30M60,0L0,30" clip-path="url(#uk-x)" stroke="#C8102E" stroke-width="4"/><path d="M30,0v30M0,15h60" stroke="#fff" stroke-width="10"/><path d="M30,0v30M0,15h60" stroke="#C8102E" stroke-width="6"/></svg></button>
+      <button type="button" data-lang="it" aria-pressed="false" title="Italiano" aria-label="Italiano"><svg viewBox="0 0 3 2" preserveAspectRatio="none" aria-hidden="true"><path fill="#009246" d="M0 0h1v2H0z"/><path fill="#fff" d="M1 0h1v2H1z"/><path fill="#ce2b37" d="M2 0h1v2H2z"/></svg></button>
+    </span>
+  </nav>
+
+  <main>
+<h1 data-reveal>arena</h1>
+    <p class="en post-meta lede">A knight against five foes, drawn only with letters and symbols. The four edges of the screen are the ground: you can run on the floor, on the walls and on the ceiling.</p>
+    <p class="it post-meta lede" lang="it">Un cavaliere contro cinque avversari, disegnati solo con lettere e simboli. I quattro bordi dello schermo sono il terreno: puoi correre sul pavimento, sulle pareti e sul soffitto.</p>
+
+    <div class="arena" data-arena hidden>
+      <section class="arena__stage" aria-labelledby="arena-next">
+        <canvas class="arena__cv" aria-hidden="true"></canvas>
+        <div class="arena__card">
+          <p class="arena__kicker"></p>
+          <h2 class="arena__name" id="arena-next"></h2>
+          <p class="arena__hint"></p>
+          <p class="arena__tough" hidden></p>
+          <div class="arena__row">
+            <button type="button" class="arena__fight"><span class="en">Fight</span><span class="it" lang="it">Combatti</span></button>
+            <a class="arena__how" href="#controls"><span class="en">controls</span><span class="it" lang="it">comandi</span></a>
+          </div>
+        </div>
+      </section>
+
+      <h2 id="trophies" data-scramble data-reveal><span class="en">trophies</span><span class="it" lang="it">trofei</span> <span class="arena__count"></span></h2>
+      <p class="arena__note arena__note--trophies"></p>
+      <ol class="arena__shelf" role="list">
+        <li class="arena__foe" data-foe="serpent">
+          <canvas class="arena__trophy" aria-hidden="true"></canvas>
+          <h3><b>I</b> <span class="en">The mechanical serpent</span><span class="it" lang="it">Il serpente meccanico</span></h3>
+          <div class="arena__facts"></div>
+          <button type="button" class="arena__again" hidden></button>
+        </li>
+        <li class="arena__foe" data-foe="daemon">
+          <canvas class="arena__trophy" aria-hidden="true"></canvas>
+          <h3><b>II</b> <span class="en">The clockwork demon</span><span class="it" lang="it">Il demone delle ore</span></h3>
+          <div class="arena__facts"></div>
+          <button type="button" class="arena__again" hidden></button>
+        </li>
+        <li class="arena__foe" data-foe="swarm">
+          <canvas class="arena__trophy" aria-hidden="true"></canvas>
+          <h3><b>III</b> <span class="en">The packet swarm</span><span class="it" lang="it">Lo sciame di pacchetti</span></h3>
+          <div class="arena__facts"></div>
+          <button type="button" class="arena__again" hidden></button>
+        </li>
+        <li class="arena__foe" data-foe="tower">
+          <canvas class="arena__trophy" aria-hidden="true"></canvas>
+          <h3><b>IV</b> <span class="en">The siege tower</span><span class="it" lang="it">La torre d'assedio</span></h3>
+          <div class="arena__facts"></div>
+          <button type="button" class="arena__again" hidden></button>
+        </li>
+        <li class="arena__foe" data-foe="hydra">
+          <canvas class="arena__trophy" aria-hidden="true"></canvas>
+          <h3><b>V</b> <span class="en">The three-headed hydra</span><span class="it" lang="it">L'idra a tre teste</span></h3>
+          <div class="arena__facts"></div>
+          <button type="button" class="arena__again" hidden></button>
+        </li>
+      </ol>
+
+      <h2 id="statistics" data-scramble data-reveal><span class="en">statistics</span><span class="it" lang="it">statistiche</span></h2>
+      <p class="arena__note arena__note--stats"></p>
+      <dl class="arena__stats" data-reveal></dl>
+
+      <h2 id="armoury" data-scramble data-reveal><span class="en">armoury</span><span class="it" lang="it">armeria</span> <span class="arena__count"></span></h2>
+      <p class="arena__note arena__note--arms"></p>
+      <div class="arena__room">
+        <canvas class="arena__knight" aria-hidden="true"></canvas>
+        <ul class="arena__arms" role="list"></ul>
+      </div>
+
+      <h2 id="controls" data-scramble data-reveal><span class="en">controls</span><span class="it" lang="it">comandi</span></h2>
+      <dl class="arena__keys" data-reveal></dl>
+
+      <div class="arena__end">
+        <p class="arena__saved"><span class="en">Your progress is saved only in this browser.</span><span class="it" lang="it">I tuoi progressi sono salvati solo in questo browser.</span> <button type="button" class="arena__forget"><span class="en">clear my progress</span><span class="it" lang="it">cancella i miei progressi</span></button></p>
+        <p class="arena__ask" hidden><span class="en">Trophies, statistics and items will be gone for good.</span><span class="it" lang="it">Trofei, statistiche e oggetti spariscono per sempre.</span>
+          <button type="button" class="arena__sure"><span class="en">yes, clear everything</span><span class="it" lang="it">sì, cancella tutto</span></button>
+          <button type="button" class="arena__keep"><span class="en">no, keep them</span><span class="it" lang="it">no, lasciali</span></button></p>
+        <p class="arena__done" tabindex="-1"></p>
+      </div>
+    </div>
+
+    <div class="arena__no">
+      <pre class="arena__text" aria-hidden="true">                                 _,_,___g$M$YX""`
+                             ._p-^\gp@$$MPT^(,?;
+                       .g, ;&lt;[7\_Q$$$XYT|(_x}!{{;
+                  _QL.g$$[Tg#\]g$$$PYT|'ifY!|||||
+             _g&amp; qQM^?""_;T]gQ$$$XY{|!z,{)r{{x{};`    .____;
+         __ _g$XzClgggg@Q$gf$$$OX}|!,{X&amp;{[?{}}{$L _d$$$OOOY`
+        .$$[d$T"pg$$$$$$XYX}?$}{{[]?X[!X};:||!!{[]}:|||{{{{`
+        '$$$X"g$$$$%$$fjg'$}${{[{}${{};!{[|||{|{|/`}{}x_?{!
+         ^TLgg$$$X$$X{}$$;{QQ$$}J${J$&amp;L\|||]$$|{|!;?|{{{}''
+      .__Xgp/T$Z$}Y^]$$$$LJ$E{$$[{$[_,[,''!!??|^:||||'{T`j&amp;p_,
+    :j*CJ$$$$"$}?{g$@$$]gqgMT^"!]$$$$$$M$@g_,?'|{dQ;])?{!!"T?X
+__g@C1&amp;$$$$}$FT!QQ2[!!"""!_,r?F""XXYYYTY7Y7$$&amp;r,'?V!{{-!|{|!|{
+Q$._]$$$$$$$$[!&amp;g$$L||^?T'[!_}:;;|!'^'''''''!^T{$;!?!|||^{{|_|
+"!!$$$$$$$$$$}!?"""!;|;|{{|{{^]$$Y!'        `.;;,"?\|][{|^||{_
+`|!$XXYYT?"'|)x!{{[_{}tp}{][";}{|!`           !!!|||]$8[|}T|'Y
+!;''!};{z{{.Y}?j[}|$p{a$}xXX}'!!'`            ''!!||||||?^`;|;
+  +(/{X{$$[_g;!j$gg$$$}}?Y||!''`               '!!!?!!'|||;|||
+  ''&amp;["$$$gg$Qg$$MTX}{T!!''``                   !!!{||]zE{|!|{
+    ?XLX$}$$$$$XXX}!!!'``                       '?!|{||$V||;}^
+  '`'"|;T}$$X{TY^^'``                            !|^{;|{||[|'!
+   _dL"|J{}ET"''`                                !!|!!!'!||;!|
+  :P)T;,`"]{;_a                                  -|x;|{{z{{|!|
+  ?j}\$$c;-'?[`                                   ;;}|{|$8|{!|
+  ]!{$Q@${\@&amp;[                                    ;!!|;||||[|"
+  '-""TTT'g$P`                                     !|(!!'!_|;:
+  j@$%&amp;TTj$$\L                                    !+x}{|]z}{|!
+  ?XYY??j$$LappL                                  ?+|}{|]$[{!!
+  '||;J%fO[j!!]!                                  ||!||||;||{+
+  J$XVYV|!T\!|{!                                  .;+|||!!!|!`
+  '"''];;.;{}$}`                                  .?Y/{||;]{|:
+  {`]L""`:!$X$[`                                  /}{/{|]Q}||!
+ .[-:]apc.{}}X[`                                  ^|!{|[|??||_
+ !` |$??!!$}!?|`                                  :_|(|;!!!!^!
+.I,.}}_,,.{[a_`                                   :?X{{{|{;{|!
+=}`JOOXY=?TTYT===================================.!|{|{|]$[{||
+ `   ```                                          `` '''"""'`'</pre>
+      <div class="arena__need">
+        <p data-why="mouse"><span class="en">To play you need a computer with a mouse: the left button is the sword, the right one is the shield.</span><span class="it" lang="it">Per giocare serve un computer con il mouse: il tasto sinistro è la spada, il destro è lo scudo.</span></p>
+        <p data-why="narrow" hidden><span class="en">This window is too narrow for the game: make it wider and the arena appears.</span><span class="it" lang="it">Questa finestra è troppo stretta per il gioco: allargala e l'arena compare.</span></p>
+        <p data-why="webgl" hidden><span class="en">This browser can't draw the game: 3D graphics (WebGL2) are missing or turned off.</span><span class="it" lang="it">Questo browser non riesce a disegnare il gioco: la grafica 3D (WebGL2) manca o è disattivata.</span></p>
+        <p data-why="load" hidden><span class="en">Part of the game didn't load. Try reloading the page.</span><span class="it" lang="it">Una parte del gioco non si è caricata. Prova a ricaricare la pagina.</span></p>
+        <noscript><p>JavaScript is turned off in this browser, and the game needs it.</p></noscript>
+      </div>
+      <h2><span class="en">the five foes</span><span class="it" lang="it">i cinque avversari</span></h2>
+      <ol class="arena__five" role="list">
+        <li><b>I</b> <strong><span class="en">The mechanical serpent</span><span class="it" lang="it">Il serpente meccanico</span></strong> <span class="en">It comes out of the edges of the screen, and it bites.</span><span class="it" lang="it">Esce dai bordi dello schermo, e morde.</span></li>
+        <li><b>II</b> <strong><span class="en">The clockwork demon</span><span class="it" lang="it">Il demone delle ore</span></strong> <span class="en">An alarm clock with horns. It counts to three, then it strikes.</span><span class="it" lang="it">Una sveglia con le corna. Conta fino a tre, poi colpisce.</span></li>
+        <li><b>III</b> <strong><span class="en">The packet swarm</span><span class="it" lang="it">Lo sciame di pacchetti</span></strong> <span class="en">Dozens of parcels with wings that join up into one giant wasp.</span><span class="it" lang="it">Decine di pacchi con le ali che si uniscono in una vespa gigante.</span></li>
+        <li><b>IV</b> <strong><span class="en">The siege tower</span><span class="it" lang="it">La torre d'assedio</span></strong> <span class="en">A wooden castle on wheels, with a battering ram for a tongue.</span><span class="it" lang="it">Un castello di legno su ruote, con un ariete al posto della lingua.</span></li>
+        <li><b>V</b> <strong><span class="en">The three-headed hydra</span><span class="it" lang="it">L'idra a tre teste</span></strong> <span class="en">Three heads, and each one attacks in its own way.</span><span class="it" lang="it">Tre teste, e ognuna attacca a modo suo.</span></li>
+      </ol>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="rlogo-wrap" aria-hidden="true"><svg class="rlogo" viewBox="0 -58 534 160" aria-hidden="true" focusable="false"><g transform="translate(0 -58) scale(1.333)"><path fill="currentColor" d="M34 66C32 38 48 22 72 22C94 22 106 35 107 51L83 59L46 49L49 67L77 71L71 115L36 105C40 92 35 80 34 66Z"/><path fill="currentColor" d="M87 70L106 65L102 98L85 110Z"/><path class="rl-a" d="M54 56.500L78 63V67.500L56 64.500Z M88 63L105.500 57V61L88 67Z"/><path class="rl-a" d="M88 15C66 -3 22 2 14 40C9 64 18 82 4 104C24 100 31 86 27 66C24 38 44 15 88 15Z"/></g><g transform="translate(188)"><path fill="currentColor" d="M0 100V2H76L50 28A24 24 0 0 0 26 52V100Z"/><path fill="currentColor" transform="translate(88)" d="M0 100V2H52A48 48 0 0 1 100 50V100H74V52A24 24 0 0 0 26 52V100Z"/><path fill="currentColor" fill-rule="evenodd" transform="translate(203)" d="M74 -56L100 -30V100H49A49 49 0 0 1 49 2H74ZM74 28H50A23 23 0 0 0 50 74H74Z"/><path class="rl-a" d="M318 76h24v24h-24z"/></g></svg></div>
+    <a href="https://github.com/rndgvn">github</a>
+    <a href="mailto:rnd.exee@gmail.com">gmail</a>
+    <a href="mailto:rnd.exe@proton.me">proton</a>
+    <a class="footer__extra" href="extras.html">extras</a>
+    <span class="footer__sig"><span class="en">rnd · you learn by making mistakes · updated 2026-12-28</span><span class="it" lang="it">rnd · sbagliando si impara · aggiornato il 2026-12-28</span></span>
+  </footer>
+
+  <script src="js/gradient.js?v=4b5cfeae" defer></script>
+  <script src="js/arena.js?v=4b5cfeae" defer></script>
+  <script src="js/fx.js?v=4b5cfeae" defer></script>
+</body>
+</html>
