@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://rndgvn.github.io/sitemap.xml
